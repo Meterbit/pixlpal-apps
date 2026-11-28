@@ -387,6 +387,7 @@ PXL_EXPORT("pxl_http_done") void pxl_http_done(int id, int status, int length){
 | What | Limit |
 |---|---|
 | The package | 512 KB |
+| TCP | 4 connections, 20 opens a minute, 8 KB a send or receive, only the hosts in `net` and the owner's sites |
 | The app's memory | 128 KB: 16 KB of stack, the rest your globals and static arrays |
 | One call into the app | About 20 million WebAssembly instructions, roughly a second. An app that runs longer, such as one stuck in a loop, is stopped. |
 | Text | 64 characters per `pxl_text` |
@@ -490,6 +491,30 @@ if (!pxl_ticker_active(0, 120))
     pxl_ticker(0, 120, PXL_W, PXL_FONT_NORMAL, PXL_RGB(255, 255, 0), PXL_BLACK, 20, 1, "BTC 64,210  ETH 3,105");
 ```
 
+**TCP connections (0.8)**: plain TCP to the hosts your app may reach (its `net`, and with `"ownerNet": true` the sites
+its owner allows: a bare address such as `192.168.1.30` typed on your phone page is one), on any port, for devices on
+the owner's network that speak Modbus TCP, MQTT or a protocol of their own. Nothing waits: `pxl_tcp_open(host, port)`
+returns a handle at once and connects meanwhile; `pxl_tcp_state(h)` says `PXL_TCP_CONNECTING`, `PXL_TCP_OPEN` or why
+not (`PXL_TCP_NO_HOST`, `_REFUSED`, `_TIMEOUT`, `_CLOSED`...); `pxl_tcp_send` and `pxl_tcp_recv` move what there is
+room for or has arrived (0: nothing now), up to 8 KB a call; `pxl_tcp_close(h)`. Up to 4 connections, 20 opens a
+minute; they close when the app closes. Never encrypted, so keep it to the owner's own network or a service that has
+nothing to protect. Two header-only helpers come with the SDK:
+
+- [`sdk/pxl_mqtt.h`](../sdk/pxl_mqtt.h): an MQTT 3.1.1 client. `pxl_mqtt_start`, then call `pxl_mqtt_poll` often; your
+  function gets each message; `pxl_mqtt_subscribe`, `pxl_mqtt_publish`, and `pxl_mqtt_number` for a payload that is a
+  number (or `{"value": ...}`).
+- [`sdk/pxl_modbus.h`](../sdk/pxl_modbus.h): `pxl_modbus_read` (Modbus TCP, functions 3 and 4) and `pxl_solarman_read`
+  (the same through a Solarman logger stick on port 8899). A read waits for its answer, so it takes a wait function:
+  `pxl_task_wait` in a task, `pxl_yield` in a loop.
+
+```c
+#include "pxl_modbus.h"
+int h = pxl_tcp_open("192.168.1.30", 502);
+uint16_t r[2];
+if (pxl_tcp_wait_open(h, 8000, pxl_task_wait) == PXL_TCP_OPEN &&
+    pxl_modbus_read(h, 1, PXL_MODBUS_HOLDING, 40000, 2, r, 3000, pxl_task_wait) == PXL_MODBUS_OK) { /* r[0], r[1] */ }
+```
+
 **Apps written for Pixlpal's firmware** build almost unchanged with `"kit": "compat"`: the compat layer provides the
 firmware's app framework on the API. [sdk/compat/README.md](../sdk/compat/README.md) explains it; the catalogue's
 `com.meterbit.*` apps are all built that way.
@@ -512,7 +537,7 @@ firmware's app framework on the API. [sdk/compat/README.md](../sdk/compat/README
 | `name` | yes | What owners see (at most 39 bytes) |
 | `version` | yes | Numbers and dots, like `1.2.0`. Raise it with every change you publish. |
 | `author` | yes | You or your team (at most 31 bytes) |
-| `api` | yes | The Pixlpal App API version the app was written for: `0.7` (or older, for an app that uses nothing newer; an app built with `"kit": "compat"` needs `0.6` or newer, and
+| `api` | yes | The Pixlpal App API version the app was written for: `0.8` (or older, for an app that uses nothing newer; an app built with `"kit": "compat"` needs `0.6` or newer, and
 `0.7` for its `Mtb_ScrollText_t` to be scrolled by Pixlpal). The build refuses an app that uses a function newer than
 its `api`. A Pixlpal with older software refuses an app that needs a newer API, and asks its owner to update. |
 | `about` | catalogue | One or two sentences on what it does |
