@@ -53,7 +53,7 @@ API = {"fill", "rect", "frame", "pixel", "circle", "triangle", "text", "text_wid
        # 0.6
        "task_start", "task_wait", "task_id",
        # 0.7
-       "ticker", "ticker_active", "ticker_stop"}
+       "ticker", "ticker_active", "ticker_stop", "tcp_open", "tcp_state", "tcp_send", "tcp_recv", "tcp_close"}
 # The functions added after 0.2, by the API version that added them: an app that says an older "api" can be installed
 # on a Pixlpal that hasn't them, and stops there when it calls one.
 SINCE = {**{f: "0.3" for f in ("time", "clock_24h", "line", "round_rect", "bitmap", "bitmap_mono", "say", "silent",
@@ -63,7 +63,8 @@ SINCE = {**{f: "0.3" for f in ("time", "clock_24h", "line", "round_rect", "bitma
                                "phone_search", "phone_send", "phone_data", "status_text")},
          **{f: "0.5" for f in ("image", "image_size", "image_pixels")},
          **{f: "0.6" for f in ("task_start", "task_wait", "task_id")},
-         **{f: "0.7" for f in ("ticker", "ticker_active", "ticker_stop")}}
+         **{f: "0.7" for f in ("ticker", "ticker_active", "ticker_stop")},
+         **{f: "0.8" for f in ("tcp_open", "tcp_state", "tcp_send", "tcp_recv", "tcp_close")}}
 # The WASI functions Pixlpal provides, for the C library (the time, random numbers, stdout into the log).
 WASI = {"clock_time_get", "fd_write", "fd_close", "fd_seek", "fd_fdstat_get", "fd_prestat_get", "fd_prestat_dir_name",
         "environ_sizes_get", "environ_get", "args_sizes_get", "args_get", "random_get", "sched_yield", "proc_exit"}

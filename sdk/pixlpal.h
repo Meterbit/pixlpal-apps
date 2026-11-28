@@ -1,8 +1,8 @@
 /**
  * @file pixlpal.h
- * @brief The Pixlpal App API for WebAssembly apps, draft version 0.7. An app includes this file only; it reaches
+ * @brief The Pixlpal App API for WebAssembly apps, draft version 0.8. An app includes this file only; it reaches
  *        Pixlpal through nothing else. Set "api" in app.json to the version whose additions it uses (marked "0.3",
- *        "0.4", "0.5", "0.6", "0.7" below); apps written for an older version run unchanged.
+ *        "0.4", "0.5", "0.6", "0.7", "0.8" below); apps written for an older version run unchanged.
  *
  * The screen is 256 x 128 pixels. Colours are RGB565 (PXL_RGB(r, g, b) makes one). Coordinates outside the screen
  * are clipped.
@@ -270,6 +270,26 @@ PXL_IMPORT("ticker")        int  pxl_ticker(int x, int y, int w, int font, int c
 PXL_IMPORT("ticker_active") int  pxl_ticker_active(int x, int y);
 /** Stops the app's ticker at (x, y) and clears its strip to its background. */
 PXL_IMPORT("ticker_stop")   void pxl_ticker_stop(int x, int y);
+
+/* TCP connections (0.8): plain TCP to the hosts the app may reach (app.json's "net", and with "ownerNet" the sites its
+ * owner allows), on any port: a device on the owner's network that speaks Modbus TCP, MQTT or its own protocol. A host
+ * in "net" is written as for requests ("broker.example.com"); TCP is never encrypted. Nothing waits:
+ *   pxl_tcp_open(host, port)  starts connecting (the name is looked up meanwhile) and returns a handle (1 and up), or
+ *                             PXL_TCP_BUSY (4 open already), _NOT_ALLOWED, _BAD or _TOO_OFTEN (20 opens a minute);
+ *   pxl_tcp_state(h)          PXL_TCP_CONNECTING, PXL_TCP_OPEN, or why it isn't: PXL_TCP_CLOSED (the other side
+ *                             closed, or the connection broke), _NO_HOST, _REFUSED, _TIMEOUT (8 s), _FAILED;
+ *   pxl_tcp_send(h, data, n)  the bytes it took (up to 8 KB; 0 if there's no room now: send the rest later);
+ *   pxl_tcp_recv(h, buf, n)   the bytes that have arrived (0: none yet), or PXL_TCP_CLOSED;
+ *   pxl_tcp_close(h)          closes it. The app's connections close when it closes.
+ * pxl_mqtt.h (an MQTT 3.1.1 client) and pxl_modbus.h (Modbus TCP, and Solarman data loggers) are built on these. */
+enum { PXL_TCP_CONNECTING = 0, PXL_TCP_OPEN = 1, PXL_TCP_BUSY = -1, PXL_TCP_NOT_ALLOWED = -2, PXL_TCP_BAD = -3,
+       PXL_TCP_TOO_OFTEN = -5, PXL_TCP_FAILED = -6, PXL_TCP_CLOSED = -10, PXL_TCP_NO_HOST = -11, PXL_TCP_REFUSED = -12,
+       PXL_TCP_TIMEOUT = -13 };
+PXL_IMPORT("tcp_open")      int  pxl_tcp_open(const char* host, int port);
+PXL_IMPORT("tcp_state")     int  pxl_tcp_state(int handle);
+PXL_IMPORT("tcp_send")      int  pxl_tcp_send(int handle, const void* data, int length);
+PXL_IMPORT("tcp_recv")      int  pxl_tcp_recv(int handle, void* buffer, int size);
+PXL_IMPORT("tcp_close")     void pxl_tcp_close(int handle);
 
 /* A line in Pixlpal's log (the serial monitor). */
 PXL_IMPORT("log")       void pxl_log(const char* text);
