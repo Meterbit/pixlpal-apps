@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "sequence": 21,
-  "generated": "2026-11-28T08:47:04Z",
+  "sequence": 22,
+  "generated": "2026-11-28T16:27:20Z",
   "baseUrl": "https://raw.githubusercontent.com/Meterbit/pixlpal-apps/main/catalogue/",
   "categories": {
     "clocks": "Clocks & Timers",
@@ -1348,18 +1348,23 @@
     {
       "id": "com.meterbit.solar-inverter",
       "name": "Solar Inverter",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "Meterbit Cyb",
-      "about": "Your solar power flow, live: what the panels make, what the house uses, the battery's charge, and whether you are buying from or selling to the grid, with today's energy. For SolarEdge (your key), Fronius, or any inverter or hub that gives JSON.",
+      "about": "Your solar power flow, live: the panels, the house, the battery and the grid, with today's energy. From SolarEdge, Victron, Growatt, Solarman and Deye, Fronius, SunSpec inverters, Home Assistant, Solar Assistant or any MQTT broker.",
       "category": "home",
       "appID": "100/43",
-      "api": "0.6",
+      "api": "0.8",
       "net": [
-        "monitoringapi.solaredge.com"
+        "monitoringapi.solaredge.com",
+        "vrmapi.victronenergy.com",
+        "openapi.growatt.com",
+        "openapi-us.growatt.com",
+        "openapi-cn.growatt.com",
+        "globalapi.solarmanpv.com"
       ],
-      "size": 114082,
-      "sha256": "2c78ad6b765ee906ec4c6fa7801036c828b0d4715a3816b852843f9b493adb7b",
-      "package": "packages/com.meterbit.solar-inverter/1.0.0.pxa",
+      "size": 185607,
+      "sha256": "1ec80a0f06ff06196159ffb6a74624ce58ed231181bd8d9ec20ad8bd54a60b89",
+      "package": "packages/com.meterbit.solar-inverter/1.1.0.pxa",
       "icon": "icons/com.meterbit.solar-inverter.png",
       "source": "apps/com.meterbit.solar-inverter",
       "ownerNet": true
