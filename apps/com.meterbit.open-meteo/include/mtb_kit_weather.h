@@ -173,6 +173,8 @@ uint32_t mtb_Kit_Wx_Key_Hash(const char* key);
 uint32_t mtb_Kit_Wx_Month_Of(uint32_t unixTime);
 /** @brief "NNW" from degrees the wind comes from. */
 const char* mtb_Kit_Wx_Cardinal(float degrees);
+/** @brief Puts the weather on Pixlpal's shared board (pxl_share, App API 0.9), for the assistant and the briefing. */
+void mtb_Kit_Wx_Share(const Mtb_Kit_Wx_Data_t& data, const char* place);
 /** @brief The index's band: 0 good ... 5 hazardous, its name ("MODERATE") and colour. */
 int mtb_Kit_Aqi_Band(uint8_t scale, int index);
 const char* mtb_Kit_Aqi_Name(uint8_t scale, int index);
