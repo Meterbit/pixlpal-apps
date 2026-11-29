@@ -1,8 +1,8 @@
 /**
  * @file pixlpal.h
- * @brief The Pixlpal App API for WebAssembly apps, draft version 0.8. An app includes this file only; it reaches
+ * @brief The Pixlpal App API for WebAssembly apps, draft version 0.9. An app includes this file only; it reaches
  *        Pixlpal through nothing else. Set "api" in app.json to the version whose additions it uses (marked "0.3",
- *        "0.4", "0.5", "0.6", "0.7", "0.8" below); apps written for an older version run unchanged.
+ *        "0.4", "0.5", "0.6", "0.7", "0.8", "0.9" below); apps written for an older version run unchanged.
  *
  * The screen is 256 x 128 pixels. Colours are RGB565 (PXL_RGB(r, g, b) makes one). Coordinates outside the screen
  * are clipped.
@@ -270,6 +270,15 @@ PXL_IMPORT("ticker")        int  pxl_ticker(int x, int y, int w, int font, int c
 PXL_IMPORT("ticker_active") int  pxl_ticker_active(int x, int y);
 /** Stops the app's ticker at (x, y) and clears its strip to its background. */
 PXL_IMPORT("ticker_stop")   void pxl_ticker_stop(int x, int y);
+
+/* Sharing what the app knows (0.9), for Pixlpal's assistant and morning briefing: topic "weather" or "news", a JSON
+ * object of at most 2048 bytes, replacing what was shared before (by any app). At most once a minute; returns 1 if
+ * taken. Pixlpal keeps it over a restart. The shapes it reads:
+ *   weather  {"place": "Lagos", "units": "C", "now": {"temp": 29, "text": "Partly cloudy"},
+ *             "today": {"high": 32, "low": 25, "rain": 40, "text": "Showers later"}}
+ *   news     {"headlines": [{"title": "...", "source": "BBC"}, ...]}   (up to about 8)
+ */
+PXL_IMPORT("share")       int pxl_share(const char* topic, const char* json);
 
 /* TCP connections (0.8): plain TCP to the hosts the app may reach (app.json's "net", and with "ownerNet" the sites its
  * owner allows), on any port: a device on the owner's network that speaks Modbus TCP, MQTT or its own protocol. A host
