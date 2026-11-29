@@ -205,6 +205,12 @@ static void wx_Worker(void* parameter){
             wx_Unlock(e);
             if (result == KIT_WX_KEY || result == KIT_WX_QUOTA) break;
         }
+        if (save){                              // the assistant and the briefing read it (Pixlpal's shared board)
+            wx_Lock(e);
+            memcpy(work, e.published, sizeof(*work));
+            wx_Unlock(e);
+            mtb_Kit_Wx_Share(*work, config->place);
+        }
         const uint32_t now = (uint32_t)time(nullptr);
         if (save && (e.lastSave == 0 || now - e.lastSave >= KIT_WX_SAVE_GAP)){
             wx_Lock(e);

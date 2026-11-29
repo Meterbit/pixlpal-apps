@@ -2,6 +2,8 @@
 #include "mtb_kit_http.h"
 #include "mtb_kit_ui.h"
 #include "mtb_github.h"
+#include "pixlpal.h"
+#include <ArduinoJson.h>
 #include <FS.h>
 #include <LittleFS.h>
 #include <math.h>
@@ -112,6 +114,34 @@ static void gwx_Run_Search(const char* query, const char* key){
     if (callback) callback(query, places, count < 0 ? 0 : count, count < 0 ? error : nullptr);
 }
 
+// The weather on Pixlpal's shared board (App API 0.9 pxl_share), for the assistant and the morning briefing:
+// {"place", "units", "now": {"temp", "text"}, "today": {"high", "low", "rain"}}.
+static void gwx_Share(const Gwx_Data_t& d, const char* place){
+    if (!d.current.valid && d.dayCount == 0) return;
+    JsonDocument doc;
+    doc["place"] = place && place[0] ? place : "Here";
+    doc["units"] = d.imperial ? "F" : "C";
+    if (d.current.valid){
+        if (isfinite(d.current.temp)) doc["now"]["temp"] = (int)lroundf(d.current.temp);
+        if (d.current.text[0]) doc["now"]["text"] = d.current.text;
+    }
+    const time_t local = (time_t)time(nullptr) + d.utcOffset;
+    struct tm t;
+    gmtime_r(&local, &t);
+    const long today = (t.tm_year + 1900) * 10000L + (t.tm_mon + 1) * 100L + t.tm_mday;
+    for (uint8_t i = 0; i < d.dayCount; i++){
+        const Gwx_Day_t& day = d.days[i];
+        if ((long)day.year * 10000L + day.month * 100L + day.mday < today) continue;
+        if (isfinite(day.high)) doc["today"]["high"] = (int)lroundf(day.high);
+        if (isfinite(day.low)) doc["today"]["low"] = (int)lroundf(day.low);
+        doc["today"]["rain"] = day.rain;
+        break;
+    }
+    char json[512];
+    const size_t n = serializeJson(doc, json, sizeof(json));
+    if (n > 0 && n < sizeof(json)) pxl_share("weather", json);
+}
+
 static void gwx_Worker_Task(void* parameter){
     const uint8_t mask = (uint8_t)(uintptr_t)parameter;
     Gwx_Data_t* work = (Gwx_Data_t*)heap_caps_malloc(sizeof(Gwx_Data_t), MALLOC_CAP_SPIRAM);
@@ -216,6 +246,12 @@ static void gwx_Worker_Task(void* parameter){
             gwx_Unlock();
             if (result == GWX_ERR_DENIED || result == GWX_ERR_QUOTA) break;
             vTaskDelay(pdMS_TO_TICKS(400));
+        }
+        if (save){                              // the assistant and the briefing read it (Pixlpal's shared board)
+            gwx_Lock();
+            memcpy(work, published, sizeof(Gwx_Data_t));
+            gwx_Unlock();
+            gwx_Share(*work, s->place);
         }
         const uint32_t now = (uint32_t)time(nullptr);
         if (save && (lastSave == 0 || now - lastSave >= 900)){

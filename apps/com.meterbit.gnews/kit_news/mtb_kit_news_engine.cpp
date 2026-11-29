@@ -161,6 +161,16 @@ static void kit_News_Worker(void* parameter){
         kit_Unlock(e);
         if (result == KIT_NEWS_QUOTA || result == KIT_NEWS_KEY) break;
     }
+    if (anyOk){                                 // the assistant and the briefing read them (Pixlpal's shared board)
+        Mtb_Kit_News_Data_t* shared = (Mtb_Kit_News_Data_t*)heap_caps_malloc(sizeof(Mtb_Kit_News_Data_t), MALLOC_CAP_SPIRAM);
+        if (shared){
+            kit_Lock(e);
+            memcpy(shared, e.published, sizeof(*shared));
+            kit_Unlock(e);
+            mtb_Kit_News_Share(*shared);
+            heap_caps_free(shared);
+        }
+    }
     if (anyOk){
         const uint32_t now = (uint32_t)time(nullptr);
         if (e.lastSave == 0 || now - e.lastSave >= KIT_NEWS_SAVE_GAP){

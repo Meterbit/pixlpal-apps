@@ -164,6 +164,8 @@ void mtb_Kit_News_Merge(Mtb_Kit_News_Data_t& data, uint8_t feed, const Mtb_Kit_S
 
 /** @brief Clears a story then fills it from provider text (UTF-8 in, ASCII out); the title's " - Source" tail is cut. */
 void mtb_Kit_News_Fill_Story(Mtb_Kit_Story_t& story, const char* title, const char* source, const char* summary, uint32_t published);
+/** @brief Puts the newest headlines on Pixlpal's shared board (pxl_share, App API 0.9), for the assistant and the briefing. */
+void mtb_Kit_News_Share(const Mtb_Kit_News_Data_t& data);
 
 /** @brief Indices of the stories in showing order: feed by feed, newest first. Returns how many. */
 int mtb_Kit_News_Order(const Mtb_Kit_News_Data_t& data, uint8_t* order, int max);
