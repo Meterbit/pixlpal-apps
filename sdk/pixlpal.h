@@ -11,7 +11,7 @@
  *   void pxl_start(void)                       once, after loading. Set the phone page here (pxl_phone_ui and
  *                                              pxl_phone_values): Pixlpal may start an app only to get its page for
  *                                              the phone, and close it again. Don't draw here.
- *   void pxl_frame(uint32_t ms, uint32_t dt)   on every second frame of the panel's (about every 21 ms, evenly): ms
+ *   void pxl_frame(uint32_t ms, uint32_t dt)   on every second frame of the panel's (about every 18 ms, evenly): ms
  *                                              since start-up, dt since the last frame. Draw the whole screen here; it
  *                                              is shown all at once, at the next frame, so it never shows half drawn.
  *   void pxl_input(int kind, int a, int b)     the knob, a USB keyboard or mouse (PXL_IN_...)
