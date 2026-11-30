@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "sequence": 22,
-  "generated": "2026-11-28T16:27:20Z",
+  "sequence": 23,
+  "generated": "2026-11-30T06:40:11Z",
   "baseUrl": "https://raw.githubusercontent.com/Meterbit/pixlpal-apps/main/catalogue/",
   "categories": {
     "clocks": "Clocks & Timers",
@@ -1308,6 +1308,22 @@
       "package": "packages/com.meterbit.scoreboard/1.0.0.pxa",
       "icon": "icons/com.meterbit.scoreboard.png",
       "source": "apps/com.meterbit.scoreboard"
+    },
+    {
+      "id": "com.meterbit.screen-saver",
+      "name": "Screen Saver",
+      "version": "1.0.0",
+      "author": "Meterbit Cyb",
+      "about": "Moving pictures for when Pixlpal is just there: a starfield, plasma, digital rain, fireworks, a bouncing clock and an aurora, one at a time or each in turn, with the time on top if you like. Works offline.",
+      "category": "art",
+      "appID": "100/46",
+      "api": "0.3",
+      "net": [],
+      "size": 17892,
+      "sha256": "e7548ff8edc5cd3b1f890ec9f070e7e74b364d906d5972b0881c497b6d32a7f2",
+      "package": "packages/com.meterbit.screen-saver/1.0.0.pxa",
+      "icon": "icons/com.meterbit.screen-saver.png",
+      "source": "apps/com.meterbit.screen-saver"
     },
     {
       "id": "com.meterbit.sky-tonight",
