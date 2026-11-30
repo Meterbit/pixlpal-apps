@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "sequence": 23,
-  "generated": "2026-11-30T06:40:11Z",
+  "sequence": 24,
+  "generated": "2026-11-30T13:42:18Z",
   "baseUrl": "https://raw.githubusercontent.com/Meterbit/pixlpal-apps/main/catalogue/",
   "categories": {
     "clocks": "Clocks & Timers",
@@ -1163,6 +1163,22 @@
       "package": "packages/com.meterbit.pr-board/1.0.0.pxa",
       "icon": "icons/com.meterbit.pr-board.png",
       "source": "apps/com.meterbit.pr-board"
+    },
+    {
+      "id": "com.meterbit.qr-codes",
+      "name": "QR Codes",
+      "version": "1.0.0",
+      "author": "Meterbit Cyb",
+      "about": "Big, scannable QR codes on Pixlpal: a web link, Wi-Fi that guests join without typing, a contact card, a call, a text, WhatsApp, an email or directions to a place. Keep up to eight and turn the knob between them, or let them take turns. Share a link from your phone to the screen in a moment.",
+      "category": "tools",
+      "appID": "100/47",
+      "api": "0.6",
+      "net": [],
+      "size": 121123,
+      "sha256": "ef5363119d9ee0cbfed2ba554881d33512ee15cc00fbe98e97d97e4ff1f1c84e",
+      "package": "packages/com.meterbit.qr-codes/1.0.0.pxa",
+      "icon": "icons/com.meterbit.qr-codes.png",
+      "source": "apps/com.meterbit.qr-codes"
     },
     {
       "id": "com.meterbit.queue-board",

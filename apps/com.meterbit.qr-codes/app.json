@@ -1,0 +1,12 @@
+{
+  "id": "com.meterbit.qr-codes",
+  "name": "QR Codes",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.6",
+  "category": "tools",
+  "screen": "full",
+  "kit": "compat",
+  "about": "Big, scannable QR codes on Pixlpal: a web link, Wi-Fi that guests join without typing, a contact card, a call, a text, WhatsApp, an email or directions to a place. Keep up to eight and turn the knob between them, or let them take turns. Share a link from your phone to the screen in a moment.",
+  "appID": "100/47"
+}
