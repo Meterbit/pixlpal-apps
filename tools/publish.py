@@ -54,6 +54,10 @@ def png_size(path):
     return struct.unpack(">II", b[16:24])
 
 
+MAKER = "Meterbit Cyb"                                          # the author of Meterbit's own apps
+LICENSE_FILES = ("LICENSE", "LICENSE.md", "LICENSE.txt")
+
+
 def folders(root):
     return sorted(d for d in glob.glob(os.path.join(root, "*")) if os.path.isfile(os.path.join(d, "app.json")))
 
@@ -147,6 +151,9 @@ def check_all(problems):
                     m, w, _, _ = pxa.parse(pkg)
                     if w != wasm or {k: v for k, v in m.items()} != dict(manifest, appID=old["appID"]):
                         problems.add(where, f"it changed since {old['version']} was published: raise its version")
+        # Meterbit's apps are under apps/LICENSE.md; every other developer's app brings its own licence (LICENSING.md).
+        if manifest.get("author") != MAKER and not any(os.path.isfile(os.path.join(folder, n)) for n in LICENSE_FILES):
+            problems.add(where, "an app by another developer needs a LICENSE file in its folder (CONTRIBUTING.md)")
         apps[manifest["id"]] = (folder, manifest, wasm)
     for folder in folders(EXAMPLES):
         check_app(folder, problems, catalogue=False)

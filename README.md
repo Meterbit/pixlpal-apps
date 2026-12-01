@@ -40,5 +40,11 @@ You can make apps for your own Pixlpal without ever submitting them: Developer M
 
 ## Licence
 
-Everything in this repository is under the [MIT licence](LICENSE), including every app submitted to it. Contributors
-keep the copyright to their apps.
+Two licences, set out in [LICENSING.md](LICENSING.md):
+
+- **The developer kit** (`sdk/`, `tools/`, `examples/`, `docs/`) is under the [MIT licence](LICENSE): use it for
+  anything, including your own apps.
+- **Meterbit's apps** (`apps/`) are under the [GNU LGPL version 3](apps/LICENSE.md): free software to read, build,
+  change and share, with changes shared under the same licence.
+- **Apps by other developers** are under the licence in their own folder. Contributors keep the copyright to their
+  apps.

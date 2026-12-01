@@ -64,8 +64,17 @@ Reviews are done by people and take time. Small, clear apps are reviewed fastest
 
 ## The licence
 
-By submitting, you agree that your app is under this repository's [MIT licence](LICENSE), and you confirm you have
-the right to share it that way. You keep the copyright. Others may learn from it, change it and build on it.
+Your app needs a `LICENSE` file in its folder, `apps/<your id>/LICENSE`, with the licence you choose for it. Any
+licence is fine that lets Meterbit build, sign and offer your app through this catalogue, and lets others read its
+source here: most open-source licences do (MIT, Apache-2.0, BSD, GPL, MPL...). `tools/publish.py check` asks for the
+file.
+
+By submitting, you confirm you have the right to share your app under that licence, and you allow Meterbit to build,
+sign and distribute it to Pixlpal owners through this catalogue, and to withdraw it. You keep the copyright.
+
+Third-party code in your app keeps its own licence: say what it is and where it came from in your folder's `LICENSE`
+or a note beside it. Meterbit's own apps are under the [GNU LGPL version 3](apps/LICENSE.md) and the developer kit
+under the [MIT licence](LICENSE) (see [LICENSING.md](LICENSING.md)).
 
 ## If something goes wrong after publishing
 
