@@ -441,7 +441,18 @@ PXL_EXPORT("pxl_main") void pxl_main(void){
 ```
 
 **Files (0.4)**: `pxl_file_read`, `pxl_file_write`, `pxl_file_remove`, `pxl_file_list`. Up to 64 KB a file and 256 KB
-in all, kept across updates and removed with the app.
+in all, kept across updates and removed with the app. They are in Pixlpal's flash, which every app shares and which is
+small: keep settings and keys there, and little else.
+
+**The card folder (0.10)**: a name starting `card/` (`pxl_file_write("card/stories.bin", ...)`) is your app's folder
+on the microSD card, for whatever can be fetched or made again: caches, downloaded pictures, history. Up to 4 MB in
+all, 64 KB a file; `pxl_file_list("card/")` lists it. It can be missing at any time (no card in, another card, a
+wiped card), so treat it as a cache and never keep settings or keys only there. On a Pixlpal older than 0.10 a
+`card/` name returns -1: fall back to a small flash file, or to nothing. An app that works without the card can keep
+an older `"api"`; one that needs it says `"api": "0.10"`.
+
+Every file, in flash or on the card, is encrypted with a key that belongs to that Pixlpal and opens only there, for
+the app that wrote it. Nothing to do in your app.
 
 **The device (0.4)**: `pxl_usb_state()` (bit 0 a keyboard, bit 1 a mouse), `pxl_brightness()` and
 `pxl_set_brightness(percent)`, `pxl_brightness_step(direction)` (what the knob usually does),

@@ -9,6 +9,7 @@
 #include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_rom_crc.h"
+#include "pixlpal.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
@@ -27,7 +28,34 @@ struct Kit_News_Cache_Header_t { uint32_t magic; uint16_t layout; uint16_t reser
 static void kit_Lock(Mtb_Kit_News_t& e){ xSemaphoreTake((SemaphoreHandle_t)e.lock, portMAX_DELAY); }
 static void kit_Unlock(Mtb_Kit_News_t& e){ xSemaphoreGive((SemaphoreHandle_t)e.lock); }
 
+// The stories are kept on the microSD card (App API 0.10, "card/"), where they cost Pixlpal's small flash nothing; with
+// no card, or on an older Pixlpal (a "card/" name fails there), in flash as before. They can be fetched again.
+static void kit_Card_Name(const Mtb_Kit_News_Provider_t& p, char* out, size_t size){
+    char flat[32];
+    pxl_compat_file_name(p.cacheFile, flat, sizeof(flat));
+    snprintf(out, size, "card/%s", flat);
+}
+
+static bool kit_Usable(const Kit_News_Cache_Header_t& header, const Mtb_Kit_News_Data_t& data){
+    return header.magic == KIT_NEWS_MAGIC && header.layout == KIT_NEWS_LAYOUT && header.size == sizeof(data)
+        && esp_rom_crc32_le(0, (const uint8_t*)&data, sizeof(data)) == header.crc && data.storyCount <= KIT_NEWS_STORIES;
+}
+
 static void kit_Save_Cache(const Mtb_Kit_News_Provider_t& p, const Mtb_Kit_News_Data_t& data){
+    {
+        const size_t n = sizeof(Kit_News_Cache_Header_t) + sizeof(data);
+        uint8_t* buf = (uint8_t*)malloc(n);
+        if (buf){
+            Kit_News_Cache_Header_t header = {KIT_NEWS_MAGIC, KIT_NEWS_LAYOUT, 0, sizeof(Mtb_Kit_News_Data_t), esp_rom_crc32_le(0, (const uint8_t*)&data, sizeof(data))};
+            memcpy(buf, &header, sizeof(header));
+            memcpy(buf + sizeof(header), &data, sizeof(data));
+            char name[40];
+            kit_Card_Name(p, name, sizeof(name));
+            const bool onCard = pxl_file_write(name, buf, (int)n) == (int)n;
+            free(buf);
+            if (onCard){ LittleFS.remove(p.cacheFile); return; }      // an older copy in flash is not needed
+        }
+    }
     char tempPath[64];
     snprintf(tempPath, sizeof(tempPath), "%s.tmp", p.cacheFile);
     if (!mtb_Prepare_Flash_File_Path(tempPath)) return;
@@ -42,6 +70,21 @@ static void kit_Save_Cache(const Mtb_Kit_News_Provider_t& p, const Mtb_Kit_News_
 }
 
 static bool kit_Load_Cache(const Mtb_Kit_News_Provider_t& p, Mtb_Kit_News_Data_t& data){
+    {
+        const size_t n = sizeof(Kit_News_Cache_Header_t) + sizeof(data);
+        uint8_t* buf = (uint8_t*)malloc(n + 1);
+        char name[40];
+        kit_Card_Name(p, name, sizeof(name));
+        bool usable = false;
+        if (buf && pxl_file_read(name, buf, (int)n + 1) == (int)n){
+            Kit_News_Cache_Header_t header;
+            memcpy(&header, buf, sizeof(header));
+            memcpy(&data, buf + sizeof(header), sizeof(data));
+            usable = kit_Usable(header, data);
+        }
+        free(buf);
+        if (usable) return true;
+    }
     if (!LittleFS.exists(p.cacheFile)) return false;
     File file = LittleFS.open(p.cacheFile, "r");
     if (!file) return false;
