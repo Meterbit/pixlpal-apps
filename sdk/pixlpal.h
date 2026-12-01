@@ -1,8 +1,8 @@
 /**
  * @file pixlpal.h
- * @brief The Pixlpal App API for WebAssembly apps, draft version 0.9. An app includes this file only; it reaches
+ * @brief The Pixlpal App API for WebAssembly apps, draft version 0.10. An app includes this file only; it reaches
  *        Pixlpal through nothing else. Set "api" in app.json to the version whose additions it uses (marked "0.3",
- *        "0.4", "0.5", "0.6", "0.7", "0.8", "0.9" below); apps written for an older version run unchanged.
+ *        "0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "0.10" below); apps written for an older version run unchanged.
  *
  * The screen is 256 x 128 pixels. Colours are RGB565 (PXL_RGB(r, g, b) makes one). Coordinates outside the screen
  * are clipped.
@@ -171,13 +171,19 @@ PXL_IMPORT("brightness_step") void pxl_brightness_step(int direction);
 /* Files (0.4): the app's own, kept across restarts and updates, removed with the app. Names of letters, digits, '_',
  * '-' and '.' (not first), at most 31 characters. A file up to 64 KB; all of an app's files, 256 KB. A catalogue app
  * with "dataGroup" in its app.json also has its group's folder, shared with its developer's other apps in that group:
- * names starting "group/".
+ * names starting "group/". These are in Pixlpal's flash: keep settings and keys here, and little else, as flash is
+ * small and shared by every app.
+ * The card folder (0.10): names starting "card/" are the app's folder on the microSD card, for what can be fetched or
+ * made again (caches, downloaded pictures, history): up to 4 MB in all, each file up to 64 KB. It may be missing: no
+ * card in, another card, or the card wiped. So read it as a cache, and never keep keys or settings only there. On a
+ * Pixlpal older than 0.10, a "card/" name fails (-1): fall back to a flash file or to nothing.
+ * Every file is encrypted with a key of the Pixlpal's own, and opens only on it, for the app that wrote it.
  * pxl_file_read returns the bytes read (at most bytes), or -1 if there is no such file. pxl_file_write replaces the
  * file and returns bytes, or -1 (too big, or no room). Writing wears the flash: write when something changes. */
 PXL_IMPORT("file_read")   int pxl_file_read(const char* name, void* data, int bytes);
 PXL_IMPORT("file_write")  int pxl_file_write(const char* name, const void* data, int bytes);
 PXL_IMPORT("file_remove") int pxl_file_remove(const char* name);
-/** The app's files: folder "" (its own) or "group/" (its group's), as lines of "name<TAB>bytes<TAB>time\n" (time: the
+/** The app's files: folder "" (its own), "group/" (its group's) or "card/" (its folder on the card, 0.10), as lines of "name<TAB>bytes<TAB>time\n" (time: the
  *  last write, Unix seconds). Returns the bytes written to out, or -1. */
 PXL_IMPORT("file_list")   int pxl_file_list(const char* folder, char* out, int size);
 
