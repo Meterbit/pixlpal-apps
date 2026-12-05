@@ -28,6 +28,7 @@ with the C and C++ libraries, this layer (`include/`, `src/`) and ArduinoJson.
 | FreeRTOS queues, semaphores, critical sections, task notifications | Work as the tasks take turns (a wait hands the turn on) |
 | FreeRTOS software timers (`xTimerCreate`...) | Their callbacks run at the app's waits once due |
 | `mtb_kit_image` (`mtb_Kit_Draw_Svg`, `_Png`, `_Image`, `mtb_Kit_Decode_Image`), `mtb_Draw_Local_Png` | Pixlpal's decoders (`pxl_image`, `pxl_image_pixels`, API 0.5) |
+| `mtb_Transition_Picture_Begin` / `_End` (screen transitions) | `pxl_transition` (API 0.11: the app says `"api": "0.11"`) |
 | `mtb_Download_Github_File_To_SPIFFS` / `_To_PSRAM` | A public file from raw.githubusercontent.com (in `net`), into the app's files or memory |
 
 ## Tasks

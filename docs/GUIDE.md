@@ -502,6 +502,17 @@ if (!pxl_ticker_active(0, 120))
     pxl_ticker(0, 120, PXL_W, PXL_FONT_NORMAL, PXL_RGB(255, 255, 0), PXL_BLACK, 20, 1, "BTC 64,210  ETH 3,105");
 ```
 
+**Screen transitions (0.11)**: `pxl_transition()` makes the next frame your app shows come in with the effect the
+owner chose for Pixlpal (System > Display > Screen transitions on the phone: a fade, wipes, pushes, an iris...), from
+the screen that was. Call it when the screen changes to something new, such as the next page, picture or story, not on
+every frame. Pixlpal waits for the effect (200 ms to 2 s, as the owner set it) before your next frame, so `dt` jumps
+once; nothing happens if the owner turned transitions off. It needs `"api": "0.11"`. A compat app gets it from
+`mtb_Transition_Picture_Begin()`.
+
+```c
+if (page_changed) pxl_transition();     /* then draw the new page as usual */
+```
+
 **TCP connections (0.8)**: plain TCP to the hosts your app may reach (its `net`, and with `"ownerNet": true` the sites
 its owner allows: a bare address such as `192.168.1.30` typed on your phone page is one), on any port, for devices on
 the owner's network that speak Modbus TCP, MQTT or a protocol of their own. Nothing waits: `pxl_tcp_open(host, port)`
