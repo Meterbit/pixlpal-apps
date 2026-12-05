@@ -1,8 +1,9 @@
 /**
  * @file pixlpal.h
- * @brief The Pixlpal App API for WebAssembly apps, draft version 0.10. An app includes this file only; it reaches
+ * @brief The Pixlpal App API for WebAssembly apps, draft version 0.11. An app includes this file only; it reaches
  *        Pixlpal through nothing else. Set "api" in app.json to the version whose additions it uses (marked "0.3",
- *        "0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "0.10" below); apps written for an older version run unchanged.
+ *        "0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "0.10", "0.11" below); apps written for an older version run
+ *        unchanged.
  *
  * The screen is 256 x 128 pixels. Colours are RGB565 (PXL_RGB(r, g, b) makes one). Coordinates outside the screen
  * are clipped.
@@ -305,6 +306,13 @@ PXL_IMPORT("tcp_state")     int  pxl_tcp_state(int handle);
 PXL_IMPORT("tcp_send")      int  pxl_tcp_send(int handle, const void* data, int length);
 PXL_IMPORT("tcp_recv")      int  pxl_tcp_recv(int handle, void* buffer, int size);
 PXL_IMPORT("tcp_close")     void pxl_tcp_close(int handle);
+
+/* Screen transitions (0.11): the next frame the app shows comes in with the effect the owner chose for Pixlpal
+ * (System > Display > Screen transitions on the phone: a fade, wipes, pushes, ...), from the screen that was. Call it
+ * when the screen changes to something new (the next page, picture or story), not on every frame. Pixlpal waits for
+ * the effect (200 ms to 2 s) before the app's next frame; nothing happens if the owner turned transitions off.
+ * Set "api" in app.json to "0.11" to use it. */
+PXL_IMPORT("transition")  void pxl_transition(void);
 
 /* A line in Pixlpal's log (the serial monitor). */
 PXL_IMPORT("log")       void pxl_log(const char* text);
