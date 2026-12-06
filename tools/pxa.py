@@ -28,7 +28,11 @@ MAX_WASM = 512 * 1024
 # The device keeps these in fixed fields (mtb_app_package.h): longer ones would be cut.
 LIMITS = {"id": 47, "name": 39, "version": 15, "author": 31}
 HOST_FORMAT = re.compile(r"^(http://)?(\*\.)?[a-z0-9-]+(\.[a-z0-9-]+)+$")    # api.example.com, *.example.org, http://plain.example.net
-API_VERSION = "0.11"                                                  # the newest Pixlpal App API
+API_VERSION = "0.12"                                                  # the newest Pixlpal App API
+# Permissions (app.json "permissions"), by the API version that added them (firmware: mtb_wasm.h MTB_WASM_PERM_...).
+PERMISSIONS = {"micLevel": "0.12"}
+# The ones that may never go with the internet; reserved for later APIs ("micRaw", "userFiles").
+OFFLINE_ONLY = {"micRaw", "userFiles"}
 ID_FORMAT = re.compile(r"^[a-z0-9]+(\.[a-z0-9][a-z0-9-]*)+$")      # com.example.weather
 VERSION_FORMAT = re.compile(r"^\d+(\.\d+){0,3}$")                 # 1.0.0
 # "category": where the phone app lists the app, beside the built-in apps of that category (the phone's
@@ -125,6 +129,19 @@ def manifest_problems(m):
             out.append("\"appID\" is a catalogue number like \"100/3\" (100-199); leave it out for a personal app")
     if "screen" in m and m["screen"] not in ("full", "statusbar"):
         out.append("\"screen\" is \"full\" (the default) or \"statusbar\" (below Pixlpal's status bar)")
+    if "permissions" in m:
+        perms = m["permissions"]
+        if not isinstance(perms, list) or not perms or len(set(perms)) != len(perms) or not all(p in PERMISSIONS for p in perms):
+            out.append("\"permissions\" lists what the app may do beyond drawing, sound and its own files, each once: "
+                       + ", ".join(f"\"{p}\"" for p in PERMISSIONS))
+        else:
+            for p in perms:
+                if isinstance(m.get("api"), str) and VERSION_FORMAT.match(m["api"]) and version_key(m["api"]) < version_key(PERMISSIONS[p]):
+                    out.append(f"\"{p}\" needs \"api\": \"{PERMISSIONS[p]}\" or newer")
+            # What an app hears or reads of its owner's never meets the internet (the firmware refuses it too).
+            offline = [p for p in perms if p in OFFLINE_ONLY]
+            if offline and (m.get("net") or m.get("ownerNet")):
+                out.append(f"\"{offline[0]}\" can't go with the internet (\"net\" or \"ownerNet\"): Pixlpal never allows both")
     if "kit" in m and m["kit"] != "compat":
         out.append("\"kit\" is \"compat\" (the firmware's app framework) or left out")
     elif m.get("kit") == "compat" and isinstance(m.get("api"), str) and VERSION_FORMAT.match(m["api"]) and version_key(m["api"]) < version_key("0.6"):

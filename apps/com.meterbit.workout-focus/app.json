@@ -1,0 +1,15 @@
+{
+  "id": "com.meterbit.workout-focus",
+  "name": "Workout & Focus",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.12",
+  "appID": "14/1",
+  "category": "health",
+  "screen": "statusbar",
+  "kit": "compat",
+  "about": "Interval workouts (Tabata, HIIT, the 7-minute workout, EMOM, stretching and your own) with a big countdown, beeps and spoken cues, and focus sessions with rain, café or noise made on Pixlpal, a daily goal and streaks.",
+  "migrateNvs": [
+    "wfcSet"
+  ]
+}

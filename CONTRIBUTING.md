@@ -59,6 +59,9 @@ An app is accepted if it:
   tracking or analytics), uses services whose terms allow it, and asks owners for their own API key rather than
   shipping one. An `"http://host"` needs a reason (the service has no https), and `"ownerNet"` an app whose purpose
   is reaching sites its owner chooses (feeds, monitors), which says plainly when a site isn't allowed yet.
+- if it asks for a permission (`"permissions"`, [the guide](docs/GUIDE.md#permissions-the-microphone-and-what-is-coming)):
+  needs it for what it does, says why in its `about`, and uses it only while it shows the result (a sound meter
+  listens while it shows the level, not from the start).
 
 Reviews are done by people and take time. Small, clear apps are reviewed fastest.
 

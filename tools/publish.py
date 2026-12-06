@@ -272,6 +272,7 @@ def publish(key, quiet=False):
             "package": rel, "icon": icon, "source": f"apps/{app_id}",
         }
         if manifest.get("ownerNet"): entry["ownerNet"] = True     # it may reach sites its owner allows
+        if manifest.get("permissions"): entry["permissions"] = manifest["permissions"]   # shown on the phone before install
         entries.append(entry)
     entries.sort(key=lambda e: e["name"].lower())
     if entries == index.get("apps") and index.get("categories") == CATEGORIES and os.path.exists(INDEX_SIG):
