@@ -1,0 +1,18 @@
+{
+  "id": "com.meterbit.quiet-meter",
+  "name": "Quiet Meter",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.12",
+  "appID": "21/1",
+  "category": "productivity",
+  "screen": "full",
+  "kit": "compat",
+  "about": "A sound-level light for offices, libraries and classrooms: green while it's calm, amber as it rises, red when it's too loud, with a nudge after a minute above the limit. It shows the last ten minutes and today's quietest and loudest hours. It only measures loudness: nothing is recorded or sent.",
+  "permissions": [
+    "micLevel"
+  ],
+  "migrateNvs": [
+    "qmtSave"
+  ]
+}

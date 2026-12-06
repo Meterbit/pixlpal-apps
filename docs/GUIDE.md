@@ -11,10 +11,12 @@ to know a little C. You don't need to know WebAssembly or anything about Pixlpal
 6. [What your app can call](#what-your-app-can-call)
 7. [The phone page](#the-phone-page)
 8. [The internet](#the-internet)
-9. [Limits](#limits)
-10. [Writing C without a C library](#writing-c-without-a-c-library), [or with one, and C++](#c-the-c-library-and-loop-style-apps)
-11. [When something goes wrong](#when-something-goes-wrong)
-12. [app.json](#appjson)
+9. [Permissions: the microphone, and what is coming](#permissions-the-microphone-and-what-is-coming)
+10. [What apps can and can't do](#what-apps-can-and-cant-do)
+11. [Limits](#limits)
+12. [Writing C without a C library](#writing-c-without-a-c-library), [or with one, and C++](#c-the-c-library-and-loop-style-apps)
+13. [When something goes wrong](#when-something-goes-wrong)
+14. [app.json](#appjson)
 
 ## How an app works
 
@@ -232,6 +234,35 @@ static const pxl_note_t win[] = {{523, 80}, {659, 80}, {784, 160}};
 pxl_sound(win, 3);
 ```
 
+**Focus sounds and the mixer (0.12).** For apps whose sound is the point: timers, workouts, focus and sleep aids.
+Pixlpal makes the sound as it plays, so it costs your app no memory or time.
+
+| Call | What it does |
+|---|---|
+| `pxl_ambient(kind, level)` | Fades to a focus sound at level 1-10: `PXL_AMB_RAIN`, `_CAFE`, `_BROWN`, `_PINK`, `_WHITE` (noise), `_OCEAN`, `_FIRE`. `PXL_AMB_OFF` or level 0 fades it out. |
+| `pxl_mix(notes, count, volume, flags)` | Notes mixed over the focus sound at volume 1-10. Without flags, a tone that plays at once (up to 12 notes): a beep that lands on the second. A tone held up over 0.7 s behind words is dropped, as a late "3, 2, 1" is worse than none. With `PXL_MIX_QUEUE`, a melody (up to 64 notes) after the tones queued; a newer one replaces one waiting. `PXL_MIX_SOFT` makes each note ring and fade like a music box. Returns the notes taken. |
+| `pxl_mix_state()` | Bit 0: a melody is playing or waiting. Bit 1: words are waiting or being spoken. |
+
+Your first `pxl_ambient` or `pxl_mix` opens a **sound session**. From then on, `pxl_sound` and `pxl_say` go through the
+mixer too: words wait for the tones queued before them, and the focus sound fades down while they're spoken.
+`pxl_sound_busy` and `pxl_sound_stop` cover the whole session (stopping keeps the focus sound; `pxl_ambient(PXL_AMB_OFF, 0)` ends it).
+
+A sound session plays in **Silent Mode**. Silent Mode is for notifications, and a focus sound or a workout's beeps are
+what the owner chose in your app, on its screen. Plain `pxl_sound` without a session still stays quiet in Silent Mode.
+
+**All sound stops when your app closes.** An installed app never plays from behind another app or with the screen
+showing something else.
+
+```c
+pxl_ambient(PXL_AMB_RAIN, 4);                                   /* rain, quietly */
+static const pxl_note_t go[] = {{880, 120}, {0, 60}, {1320, 250}};
+pxl_mix(go, 3, 8, 0);                                           /* a beep at once, over the rain */
+pxl_say("Ten seconds left", "en");                              /* the rain fades for it */
+```
+
+**The microphone (0.12)**: `pxl_mic_level()`, the room's loudness. It needs a permission: see
+[Permissions](#permissions-the-microphone-and-what-is-coming).
+
 **Saved data.** One block of up to `PXL_SAVE_MAX` (1024) bytes, kept across restarts and updates:
 
 | Call | What it does |
@@ -382,6 +413,80 @@ PXL_EXPORT("pxl_http_done") void pxl_http_done(int id, int status, int length){
   header or the URL. It can only ever reach the hosts you listed. Never put your own key in an app's source: anyone
   can read it there.
 
+## Permissions: the microphone, and what is coming
+
+Some parts of Pixlpal need a **permission**, named in app.json's `permissions`. The phone shows it on the app's store
+page before the owner installs, in plain words. Pixlpal refuses to install an app that asks for one its firmware
+doesn't have, and the build refuses one it doesn't know. A permission only ever works while the app is on the screen.
+
+| Permission | API | What the app gets | What it never gets |
+|---|---|---|---|
+| `micLevel` | 0.12 | `pxl_mic_level()`: the room's loudness in dB × 10 (about 30 for a quiet room to 100 for a shout), averaged over each 100 ms | The sound itself: no samples, no frequencies, nothing that could be speech |
+
+`pxl_mic_level()` starts listening at its first call and returns `PXL_MIC_STARTING` (-1) for the first 100 ms.
+Without the permission it returns `PXL_MIC_NOT_ALLOWED` (-2), and `PXL_MIC_UNAVAILABLE` (-3) if the microphones are
+busy or missing. Each call returns the energy averaged since the last one, so call it once a frame or once a second,
+as you like: nothing is missed. The figure is approximate: Pixlpal's microphones aren't calibrated, so show it as a
+guide, not a measurement.
+
+While your app listens, **a red microphone light** shows on Pixlpal's status bar, and listening stops when your app
+closes. A full-screen app has no status bar, so Pixlpal draws a small red dot near the top-right corner instead, on top of
+whatever the app draws: keep nothing important under it. Owners can always see when an app hears them.
+
+```json
+"api": "0.12",
+"permissions": ["micLevel"]
+```
+
+```c
+int lv = pxl_mic_level();
+if (lv >= 0 && lv > 850) pxl_text(PXL_W / 2, 64, PXL_FONT_LARGE, PXL_CENTRE, PXL_RED, PXL_CLEAR, "Too loud!");
+```
+
+**Coming in later releases** (not in 0.12; the build refuses them for now). Both keep the owner's data on Pixlpal, so
+an app with either one can't use the internet at all: no `net`, no `ownerNet`. That's checked when the app is built,
+when it's reviewed, and when it's installed.
+
+| Permission | What it will give |
+|---|---|
+| `userFiles` | The owner's own files on the microSD card or USB drive, in the folders the owner picks: reading, writing, playing audio files |
+| `micRaw` | The microphone's sound, for tuners, spectrum displays and sound-reactive light shows, never leaving Pixlpal |
+
+Your app's **own** files (a folder for it, and playing audio files kept there) and **streaming audio** from the hosts
+in your `net` will come without a permission, as they don't touch the owner's data.
+
+## What apps can and can't do
+
+The App API is built so an app can't reach anything it doesn't need, whoever wrote it. Meterbit also reads every
+catalogue app's source code before signing it ([CONTRIBUTING.md](../CONTRIBUTING.md)). Here is what that leaves you.
+
+**Apps you can build now**
+
+- Clocks, timers, calendars, dashboards and tickers: anything drawn on the screen from the clock, saved settings and the phone page
+- Anything that reads a web API, a feed or a device on the network: the hosts in `net`, or the owner's own sites with `ownerNet` (0.5), over HTTP, TCP (0.8) or MQTT and Modbus with the compat kit
+- Games played with the knob and buttons, with sounds
+- Focus, sleep and workout aids: focus sounds, beeps on the second, melodies and spoken cues, in Silent Mode too (0.12)
+- Sound meters, noise lights and "too loud" warnings from the room's loudness (`micLevel`, 0.12)
+- Spoken announcements (Google's text to speech, so the text goes to Google: say so in your app's description)
+- Pictures and animations: drawn, from your package, or downloaded from your hosts
+
+**What apps can't do, and why**
+
+| Not possible | Why |
+|---|---|
+| Run, play sound or listen while another app is on the screen | Apps run only on the screen. Reminders that must fire whatever is on the screen stay built in (Medicine). |
+| Hear the sound itself: record, recognise speech or music, measure pitch | Only the loudness, for now (`micRaw`, later, will keep the sound on Pixlpal with no internet) |
+| Send the microphone's sound or the owner's files anywhere | `micRaw` and `userFiles` will never be allowed together with the internet |
+| Reach any host not named in `net` or allowed by the owner | Every request is checked against the list. Owners see your hosts before they install. |
+| Hold the owner's passwords, OAuth sign-ins or a shared API key | No secrets in apps: owners type their own keys on the phone page; OAuth sign-ins (Spotify, Google, Strava...) need Meterbit's sign-in server, so those apps stay built in |
+| Read other apps' saved data, the Wi-Fi password, the owner's account or other settings | Each app has its own saved block and nothing else; a `dataGroup` shares a folder only between apps by the same developer |
+| Send email (SMTP) or open a server on Pixlpal | Not in the App API |
+| Play long audio: music, radio, podcasts, audio files | Not yet: your own files and streaming from your hosts are coming. Until then, the built-in Internet Radio and audio apps do it. |
+| Use Bluetooth, USB, the camera port or the GPIO pins directly | The hardware stays Pixlpal's; apps use what the API offers |
+| Run more than about a second at a time, or use over 128 KB of memory | Pixlpal stays responsive whatever an app does: see [Limits](#limits) |
+
+If your idea needs one of these, tell us in an issue: the API grows with what developers need, as long as owners stay safe.
+
 ## Limits
 
 | What | Limit |
@@ -392,7 +497,8 @@ PXL_EXPORT("pxl_http_done") void pxl_http_done(int id, int status, int length){
 | One call into the app | About 20 million WebAssembly instructions, roughly a second. An app that runs longer, such as one stuck in a loop, is stopped. |
 | Text | 64 characters per `pxl_text` |
 | Saved data | 1 KB |
-| Sound | 40 notes per `pxl_sound` |
+| Sound | 40 notes per `pxl_sound`; 12 per `pxl_mix` tone, 64 per melody |
+| Microphone | the level only, every 100 ms, with `"permissions": ["micLevel"]` |
 | Phone command JSON | 512 bytes |
 | Installed apps | 24 on one Pixlpal |
 | Internet | one request at a time, 30 a minute, answers up to 64 KB, POST bodies up to 8 KB, only the hosts in `net` |
@@ -566,6 +672,7 @@ its `api`. A Pixlpal with older software refuses an app that needs a newer API, 
 | `category` | catalogue | Where the phone app lists it, beside the built-in apps of that category: `clocks`, `calendars`, `news`, `weather`, `sports`, `audio`, `kids`, `games`, `productivity`, `ai`, `notifications`, `markets`, `art`, `maker`, `home`, `learning`, `travel`, `faith`, `health`, `tools` or `other` (only under Installed on Pixlpal). Personal apps can have one too. |
 | `net` | no | The hosts the app reaches over the internet: `["api.example.com", "*.example.org"]`, and (0.5) `"http://host"` for one with no https. Up to 8 (24 with `api` 0.5). |
 | `ownerNet` | no | `true` (0.5): it may also reach the sites its owner allows on the phone ([The internet](#the-internet)) |
+| `permissions` | no | What else of Pixlpal's it uses (0.12): `["micLevel"]`. Shown on the phone before installing ([Permissions](#permissions-the-microphone-and-what-is-coming)) |
 | `screen` | no | `"full"` (the default) or `"statusbar"`: the app runs below Pixlpal's status bar (rows 10 and down are its) |
 | `libc` | no | `true`: a C app built with the C library (C++ apps always are) |
 | `kit` | no | `"compat"`: built with the compat layer, the firmware's app framework |

@@ -1,8 +1,8 @@
 /**
  * @file pixlpal.h
- * @brief The Pixlpal App API for WebAssembly apps, draft version 0.11. An app includes this file only; it reaches
+ * @brief The Pixlpal App API for WebAssembly apps, draft version 0.12. An app includes this file only; it reaches
  *        Pixlpal through nothing else. Set "api" in app.json to the version whose additions it uses (marked "0.3",
- *        "0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "0.10", "0.11" below); apps written for an older version run
+ *        "0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "0.10", "0.11", "0.12" below); apps written for an older version run
  *        unchanged.
  *
  * The screen is 256 x 128 pixels. Colours are RGB565 (PXL_RGB(r, g, b) makes one). Coordinates outside the screen
@@ -313,6 +313,39 @@ PXL_IMPORT("tcp_close")     void pxl_tcp_close(int handle);
  * the effect (200 ms to 2 s) before the app's next frame; nothing happens if the owner turned transitions off.
  * Set "api" in app.json to "0.11" to use it. */
 PXL_IMPORT("transition")  void pxl_transition(void);
+
+/* Focus sounds and the mixer (0.12). Pixlpal makes the sound; the app only asks for it, so it costs the app nothing.
+ * The app's first pxl_ambient or pxl_mix opens a sound session: from then on its pxl_sound notes and pxl_say words
+ * also go through the mixer (words after the tones already queued, the focus sound fading for them), and the session
+ * plays in Silent mode, as a sound the person chose in the app (Silent mode is for notifications). Everything stops
+ * when the app closes: an installed app never plays off the screen. Set "api" in app.json to "0.12" to use these. */
+enum { PXL_AMB_OFF = 0, PXL_AMB_RAIN, PXL_AMB_CAFE, PXL_AMB_BROWN, PXL_AMB_PINK, PXL_AMB_WHITE, PXL_AMB_OCEAN,
+       PXL_AMB_FIRE };
+/** Fades to a focus sound (made on Pixlpal as it plays: rain, a cafe, brown, pink or white noise, the sea, a
+ *  fireplace) at level 1-10; PXL_AMB_OFF or level 0 fades it out. Returns 1 if accepted. */
+PXL_IMPORT("ambient")   int pxl_ambient(int kind, int level);
+#define PXL_MIX_QUEUE 1   /* a melody: after the tones queued (a newer one replaces one waiting); without it, a tone at once */
+#define PXL_MIX_SOFT  2   /* each note rings and fades like a music box (melodies) */
+/** Notes into the mixer at volume 1-10: a tone (at once, up to 12 notes; one held up over 0.7 s behind words is
+ *  dropped, as a late "3, 2, 1" is worse than none) or, with PXL_MIX_QUEUE, a melody (up to 64 notes). Returns the
+ *  notes taken, 0 if none. */
+PXL_IMPORT("mix")       int pxl_mix_raw(const void* notes, int bytes, int volume, int flags);
+static inline int pxl_mix(const pxl_note_t* notes, int count, int volume, int flags){
+    return pxl_mix_raw(notes, count * (int)sizeof(pxl_note_t), volume, flags);
+}
+/** Bit 0: a melody is playing or waiting; bit 1: words are waiting, being fetched or spoken. */
+PXL_IMPORT("mix_state") int pxl_mix_state(void);
+
+/* The microphones (0.12): the room's loudness only, never the sound itself, for sound meters, noise lights and clap
+ * triggers. Needs "permissions": ["micLevel"] in app.json (shown on the phone before the app installs). While the app
+ * listens, Pixlpal shows a red microphone light (on the status bar, or a small red dot near the top-right corner of a
+ * full-screen app, drawn on top of the app's pixels); it stops when the app closes. */
+enum { PXL_MIC_STARTING = -1, PXL_MIC_NOT_ALLOWED = -2, PXL_MIC_UNAVAILABLE = -3 };
+/** The level in dB SPL x 10 (approximate, uncalibrated: 655 is 65.5 dB), the energy averaged since the last call, so
+ *  nothing is missed between calls (the meter measures every 100 ms; calling more often repeats the last value).
+ *  Starts listening at the first call: PXL_MIC_STARTING until the first 100 ms. PXL_MIC_NOT_ALLOWED without the
+ *  permission, PXL_MIC_UNAVAILABLE if the microphones can't be had. */
+PXL_IMPORT("mic_level") int pxl_mic_level(void);
 
 /* A line in Pixlpal's log (the serial monitor). */
 PXL_IMPORT("log")       void pxl_log(const char* text);
