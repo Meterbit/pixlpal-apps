@@ -16,7 +16,7 @@ owner through this catalogue. Meterbit reviews each app, then builds it from you
   | `version` | Numbers and dots | `1.0.0` |
   | `author` | You or your team (at most 31 bytes) | `Ana Silva` |
   | `api` | The Pixlpal App API version you wrote it for | `0.3` |
-  | `category` | Where the phone lists it, beside the built-in apps of that category: `clocks`, `calendars`, `news`, `weather`, `sports`, `audio`, `kids`, `games`, `productivity`, `ai`, `notifications`, `markets`, `art`, `maker`, `home`, `learning`, `travel`, `faith`, `health`, `tools` or `other` (only under Installed on Pixlpal) | `art` |
+  | `category` | Where the phone lists it, beside the built-in apps of that category: `clocks`, `calendars`, `news`, `weather`, `sports`, `audio`, `kids`, `games`, `productivity`, `ai`, `notifications`, `markets`, `art`, `maker`, `home`, `learning`, `travel`, `faith`, `health`, `tools` or `other` (listed last, as Other) | `art` |
   | `about` | One or two sentences on what it does (at most 300 characters) | `Tonight's moon, drawn to scale.` |
 
   Add `net`, the hosts it reaches, if it uses the internet: `["api.example.com"]`. Leave out `appID`: Meterbit gives

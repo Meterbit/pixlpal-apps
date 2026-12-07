@@ -39,7 +39,7 @@ There are two kinds of installed app:
 
 You need:
 
-- **A Pixlpal** whose firmware has **App Manager**: it's under **Maker & Developer** in the phone app.
+- **A Pixlpal** whose firmware has **App Manager**: it's in the phone app's **App Store** tab, under **Maker & Developer**.
 - **The Pixlpal phone app**, connected to your Pixlpal.
 - **Python 3.** macOS and Linux have it. On Windows, install it from python.org.
 - **The WASI SDK, version 34.** Download it from
@@ -121,7 +121,7 @@ This writes `my-apps/clock/clock.pxa`. If something is wrong, it says what: a co
 
 ## Running it on your Pixlpal
 
-1. **Turn on Developer Mode, once.** In the phone app, open **Maker & Developer**, then **App Manager**. Open its
+1. **Turn on Developer Mode, once.** In the phone app, open the **App Store** tab, then **Maker & Developer** → **App Manager**. Open its
    **Developer** section and switch on **Developer Mode**. Pixlpal asks you to hold its knob; hold it within 20
    seconds. It stays on until you switch it off.
 2. **Serve the app from your computer.** In the app's folder, run:
@@ -136,7 +136,7 @@ This writes `my-apps/clock/clock.pxa`. If something is wrong, it says what: a co
    `http://192.168.1.20:8000/clock.pxa`, with your address and your file's name. Pixlpal and your computer must
    be on the same Wi-Fi network. The terminal shows a line ending in `"GET /clock.pxa HTTP/1.0" 200` when Pixlpal
    downloads it.
-5. **Open it.** It appears under **Installed on Pixlpal** in the phone app, and in App Manager's list on Pixlpal
+5. **Open it.** It appears in the phone app's **Installed** tab, and in App Manager's list on Pixlpal
    (turn the knob, click). Pixlpal gives personal apps numbers from 200/0 upwards.
 
 To try a change, build again and install from the same link. Pixlpal replaces the old copy.
@@ -309,7 +309,7 @@ them.
 ## The phone page
 
 Your app can have a page in the phone app with buttons, switches, sliders, text fields and status panels. It shows
-when someone taps your app under **Installed on Pixlpal**. Without one, the page just shows your `about`.
+when someone taps your app in the **Installed** tab. Without one, the page just shows your `about`.
 
 Set the page in `pxl_start` with `pxl_phone_ui(manifest, widgets)`, two JSON texts:
 
@@ -376,7 +376,7 @@ Any widget can have `visibleWhen`, such as `{"arg": "mode", "equals": 1}`, to sh
 page can also have `"toasts": [{"when": {"app_command": 2}, "text": "Reset"}]`, a short message when a command is
 sent.
 
-[apps/com.meterbit.pixel-arcade-wasm/arcade.c](../apps/com.meterbit.pixel-arcade-wasm/arcade.c) has a full page:
+[apps/com.meterbit.pixel-arcade/include/arc_Mobile_Ui.h](../apps/com.meterbit.pixel-arcade/include/arc_Mobile_Ui.h) has a full page:
 status panels, a game choice and a game pad.
 
 Size limits: the manifest 2 KB, the widgets 24 KB, the values 4 KB. The widgets are measured compact: Pixlpal
@@ -476,7 +476,7 @@ calibrated, so show it as a guide, not a measurement.
 
 ```c
 int lv = pxl_mic_level();
-if (lv >= 0 && lv > 850) pxl_text(PXL_W / 2, 64, PXL_FONT_LARGE, PXL_CENTRE, PXL_RED, PXL_CLEAR, "Too loud!");
+if (lv >= 0 && lv > 850) pxl_text(PXL_W / 2, 64, PXL_FONT_LARGE, PXL_CENTRE, PXL_RGB(255, 0, 0), PXL_CLEAR, "Too loud!");
 ```
 
 **The sound (`micRaw`, 0.13).** For tuners, clap and whistle detectors, visualisers, and recorders that keep voice
@@ -594,7 +594,7 @@ If your idea needs one of these, tell us in an issue: the API grows with what de
 | The owner's files | 64 KB a read or write call; a written file up to 64 MB, only in the app's own folder; 32 MB of the card left free |
 | Playback | one stream or file at a time, from the hosts in `net` or the owner's files |
 | Phone command JSON | 512 bytes |
-| Installed apps | 24 on one Pixlpal |
+| Installed apps | 48 on one Pixlpal |
 | Internet | one request at a time, 30 a minute, answers up to 64 KB, POST bodies up to 8 KB, only the hosts in `net` |
 | Speech | 200 characters, once every 2 seconds |
 
@@ -763,7 +763,7 @@ firmware's app framework on the API. [sdk/compat/README.md](../sdk/compat/README
 `0.7` for its `Mtb_ScrollText_t` to be scrolled by Pixlpal). The build refuses an app that uses a function newer than
 its `api`. A Pixlpal with older software refuses an app that needs a newer API, and asks its owner to update. |
 | `about` | catalogue | One or two sentences on what it does |
-| `category` | catalogue | Where the phone app lists it, beside the built-in apps of that category: `clocks`, `calendars`, `news`, `weather`, `sports`, `audio`, `kids`, `games`, `productivity`, `ai`, `notifications`, `markets`, `art`, `maker`, `home`, `learning`, `travel`, `faith`, `health`, `tools` or `other` (only under Installed on Pixlpal). Personal apps can have one too. |
+| `category` | catalogue | Where the phone app lists it, beside the built-in apps of that category: `clocks`, `calendars`, `news`, `weather`, `sports`, `audio`, `kids`, `games`, `productivity`, `ai`, `notifications`, `markets`, `art`, `maker`, `home`, `learning`, `travel`, `faith`, `health`, `tools` or `other` (listed last, as Other). Personal apps can have one too. |
 | `net` | no | The hosts the app reaches over the internet: `["api.example.com", "*.example.org"]`, and (0.5) `"http://host"` for one with no https. Up to 8 (24 with `api` 0.5). |
 | `ownerNet` | no | `true` (0.5): it may also reach the sites its owner allows on the phone ([The internet](#the-internet)) |
 | `permissions` | no | What else of Pixlpal's it uses: `"micLevel"` (0.12), `"micRaw"`, `"userFiles"` (0.13). Shown on the phone before installing ([Permissions](#permissions-the-microphone-and-the-owners-files)) |
