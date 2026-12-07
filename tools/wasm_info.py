@@ -59,7 +59,10 @@ API = {"fill", "rect", "frame", "pixel", "circle", "triangle", "text", "text_wid
        # 0.11
        "transition",
        # 0.12
-       "ambient", "mix", "mix_state", "mic_level"}
+       "ambient", "mix", "mix_state", "mic_level",
+       # 0.13
+       "user_list", "user_size", "user_read", "user_write", "user_remove", "play_url", "play_file", "play_pause",
+       "play_stop", "play_seek", "play_status", "volume", "set_volume", "mic_read", "mic_bands"}
 # The functions added after 0.2, by the API version that added them: an app that says an older "api" can be installed
 # on a Pixlpal that hasn't them, and stops there when it calls one.
 SINCE = {**{f: "0.3" for f in ("time", "clock_24h", "line", "round_rect", "bitmap", "bitmap_mono", "say", "silent",
@@ -72,7 +75,10 @@ SINCE = {**{f: "0.3" for f in ("time", "clock_24h", "line", "round_rect", "bitma
          **{f: "0.7" for f in ("ticker", "ticker_active", "ticker_stop")},
          **{f: "0.8" for f in ("tcp_open", "tcp_state", "tcp_send", "tcp_recv", "tcp_close")},
          "share": "0.9", "transition": "0.11",
-         **{f: "0.12" for f in ("ambient", "mix", "mix_state", "mic_level")}}
+         **{f: "0.12" for f in ("ambient", "mix", "mix_state", "mic_level")},
+         **{f: "0.13" for f in ("user_list", "user_size", "user_read", "user_write", "user_remove", "play_url", "play_file",
+                                "play_pause", "play_stop", "play_seek", "play_status", "volume", "set_volume", "mic_read",
+                                "mic_bands")}}
 # The WASI functions Pixlpal provides, for the C library (the time, random numbers, stdout into the log).
 WASI = {"clock_time_get", "fd_write", "fd_close", "fd_seek", "fd_fdstat_get", "fd_prestat_get", "fd_prestat_dir_name",
         "environ_sizes_get", "environ_get", "args_sizes_get", "args_get", "random_get", "sched_yield", "proc_exit"}

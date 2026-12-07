@@ -59,9 +59,12 @@ An app is accepted if it:
   tracking or analytics), uses services whose terms allow it, and asks owners for their own API key rather than
   shipping one. An `"http://host"` needs a reason (the service has no https), and `"ownerNet"` an app whose purpose
   is reaching sites its owner chooses (feeds, monitors), which says plainly when a site isn't allowed yet.
-- if it asks for a permission (`"permissions"`, [the guide](docs/GUIDE.md#permissions-the-microphone-and-what-is-coming)):
+- if it asks for a permission (`"permissions"`, [the guide](docs/GUIDE.md#permissions-the-microphone-and-the-owners-files)):
   needs it for what it does, says why in its `about`, and uses it only while it shows the result (a sound meter
-  listens while it shows the level, not from the start).
+  listens while it shows the level, not from the start). With `micRaw` or `userFiles`: it doesn't try to get what it
+  hears or reads off Pixlpal some other way (hidden in its phone page's values, or in files it writes for another
+  app), keeps recordings only where the owner can see them (its `Pixlpal Apps` folder), reads only the folders its
+  purpose needs (a music player, the owner's music), and says in its `about` what it reads, records or writes.
 
 Reviews are done by people and take time. Small, clear apps are reviewed fastest.
 

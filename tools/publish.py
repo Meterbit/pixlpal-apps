@@ -8,7 +8,8 @@ in catalogue/, where the Pixlpal phone app and Pixlpal devices read them.
   python3 tools/publish.py verify               check catalogue/ against the public key: the signatures, the files
                                                 and their fingerprints
   python3 tools/publish.py publish --key KEY    number new apps, sign new versions into catalogue/packages/, write
-                                                and sign the index
+                                                and sign the index (--only ID,ID: just those apps, the rest stay
+                                                as listed)
   python3 tools/publish.py withdraw ID --reason TEXT [--versions 1.0.0,1.0.1] --key KEY
                                                 put an app (or some of its versions) on the withdrawn list; Pixlpal
                                                 devices stop installing and opening it
@@ -220,7 +221,9 @@ def next_free_number(used):
     sys.exit("no catalogue number left")
 
 
-def publish(key, quiet=False):
+def publish(key, quiet=False, only=None):
+    """only: the ids to publish now (None: all). Any other app keeps its listing as it is, and one not listed yet
+    stays unlisted: a new version that needs a newer API waits for the firmware that has it."""
     problems = Problems()
     apps = check_all(problems)
     if problems:
@@ -234,6 +237,9 @@ def publish(key, quiet=False):
     os.makedirs(os.path.join(CAT, "icons"), exist_ok=True)
     entries = []
     for app_id, (folder, manifest, wasm) in sorted(apps.items()):
+        if only is not None and app_id not in only:
+            if app_id in published: entries.append(published[app_id])
+            continue
         if not manifest.get("appID"):
             manifest["appID"] = published[app_id]["appID"] if app_id in published else next_free_number(used)
             used.add(manifest["appID"])
@@ -289,7 +295,12 @@ def publish(key, quiet=False):
 def cmd_publish(a):
     key = key_or_exit(a.key)
     if not os.path.exists(WITHDRAWN): save_withdrawn(key, {"format": 1, "sequence": 0, "apps": []})
-    publish(key)
+    only = None
+    if a.only:
+        only = {i.strip() for i in a.only.split(",") if i.strip()}
+        unknown = only - {os.path.basename(f) for f in folders(APPS)}
+        if unknown: sys.exit(f"not in apps/: {', '.join(sorted(unknown))}")
+    publish(key, only=only)
 
 
 def save_withdrawn(key, w):
@@ -328,6 +339,7 @@ def main():
         s = sub.add_parser(name)
         s.add_argument("--key", default=os.environ.get("PXP_APP_KEY"))
         if name != "publish": s.add_argument("id")
+        else: s.add_argument("--only", help="publish only these app ids (comma separated); the rest stay as listed")
         if name == "withdraw":
             s.add_argument("--reason", required=True)
             s.add_argument("--versions")

@@ -53,6 +53,11 @@ git add -A apps catalogue && git commit -m "Publish <app> <version>" && git push
   published version is never signed again or changed;
 - copies the icons, writes `catalogue/index.json`, raises its sequence number, and signs it (`index.sig`).
 
+To publish only some apps, name them: `python3 tools/publish.py publish --only com.meterbit.a,com.meterbit.b`. Every
+other app keeps its listing exactly as it is, and an app not listed yet stays unlisted. The index lists one version of
+each app, and the store hides an app that needs a newer API than the Pixlpal has, so hold back a new version that needs
+an API the released firmware doesn't have yet: published, it would hide the app from those Pixlpals until they update.
+
 Then comment on the pull request, such as "Published as 1.0.0, number 100/3". Pixlpal owners see it in the phone
 app's store within a few minutes of the push, as GitHub's file server refreshes.
 

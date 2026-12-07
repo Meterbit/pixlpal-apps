@@ -1,0 +1,9 @@
+{
+  "id": "com.meterbit.example.mic-bands",
+  "name": "Mic Bands",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.13",
+  "permissions": ["micRaw"],
+  "about": "An example of the microphones' sound (API 0.13): a 32-band spectrum, the loudness, and the loudest sample, all kept on Pixlpal."
+}
