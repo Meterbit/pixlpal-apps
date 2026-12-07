@@ -1,0 +1,9 @@
+{
+  "id": "com.meterbit.example.stream-player",
+  "name": "Stream Player",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.13",
+  "net": ["ice1.somafm.com", "ice2.somafm.com", "ice4.somafm.com", "ice6.somafm.com"],
+  "about": "An example of playback from the internet (API 0.13): SomaFM's Groove Salad, with the volume on the knob."
+}

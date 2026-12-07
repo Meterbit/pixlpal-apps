@@ -1,9 +1,9 @@
 /**
  * @file pixlpal.h
- * @brief The Pixlpal App API for WebAssembly apps, draft version 0.12. An app includes this file only; it reaches
+ * @brief The Pixlpal App API for WebAssembly apps, draft version 0.13. An app includes this file only; it reaches
  *        Pixlpal through nothing else. Set "api" in app.json to the version whose additions it uses (marked "0.3",
- *        "0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "0.10", "0.11", "0.12" below); apps written for an older version run
- *        unchanged.
+ *        "0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "0.10", "0.11", "0.12", "0.13" below); apps written for an older
+ *        version run unchanged.
  *
  * The screen is 256 x 128 pixels. Colours are RGB565 (PXL_RGB(r, g, b) makes one). Coordinates outside the screen
  * are clipped.
@@ -337,7 +337,7 @@ static inline int pxl_mix(const pxl_note_t* notes, int count, int volume, int fl
 PXL_IMPORT("mix_state") int pxl_mix_state(void);
 
 /* The microphones (0.12): the room's loudness only, never the sound itself, for sound meters, noise lights and clap
- * triggers. Needs "permissions": ["micLevel"] in app.json (shown on the phone before the app installs). While the app
+ * triggers. Needs "permissions": ["micLevel"] (or, from 0.13, "micRaw") in app.json (shown on the phone before the app installs). While the app
  * listens, Pixlpal shows a red microphone light (on the status bar, or a small red dot near the top-right corner of a
  * full-screen app, drawn on top of the app's pixels); it stops when the app closes. */
 enum { PXL_MIC_STARTING = -1, PXL_MIC_NOT_ALLOWED = -2, PXL_MIC_UNAVAILABLE = -3 };
@@ -346,6 +346,85 @@ enum { PXL_MIC_STARTING = -1, PXL_MIC_NOT_ALLOWED = -2, PXL_MIC_UNAVAILABLE = -3
  *  Starts listening at the first call: PXL_MIC_STARTING until the first 100 ms. PXL_MIC_NOT_ALLOWED without the
  *  permission, PXL_MIC_UNAVAILABLE if the microphones can't be had. */
 PXL_IMPORT("mic_level") int pxl_mic_level(void);
+
+/* Playback (0.13): long audio through Pixlpal's player (MP3, AAC/M4A, FLAC, Ogg Vorbis, Opus, WAV): music, radio,
+ * podcasts. Nothing waits: a start returns at once and the player connects meanwhile; follow it with pxl_play_status.
+ * The player has the speakers while it plays: the app's notes, mixer and speech are silent until pxl_play_stop. The
+ * owner chose to play it, so it plays in Silent Mode too. It stops when the app closes.
+ *   pxl_play_url(url)    a stream or file (http/https; PLS, M3U and HLS playlists too) from a host the app may reach, as
+ *                        its requests ("net", and with "ownerNet" the sites its owner allows). Returns 1, or
+ *                        PXL_PLAY_NOT_ALLOWED, PXL_PLAY_BAD, PXL_PLAY_OFFLINE. A playlist or a redirect may lead on to
+ *                        other hosts (radio stations' often do).
+ *   pxl_play_file(path)  a file of the owner's ("sd/Music/song.mp3"), with "userFiles". Returns 1, or
+ *                        PXL_PLAY_NOT_ALLOWED, PXL_PLAY_BAD, PXL_PLAY_MISSING (no such file, or the drive isn't in).
+ * A new start replaces what plays. Set "api" in app.json to "0.13" to use these. */
+enum { PXL_PLAY_STOPPED = 0, PXL_PLAY_CONNECTING = 1, PXL_PLAY_PLAYING = 2, PXL_PLAY_PAUSED = 3, PXL_PLAY_ENDED = 4,
+       PXL_PLAY_FAILED = 5 };
+enum { PXL_PLAY_NOT_ALLOWED = -2, PXL_PLAY_BAD = -3, PXL_PLAY_OFFLINE = -4, PXL_PLAY_MISSING = -6 };
+typedef struct {
+    int32_t state;              /* PXL_PLAY_... */
+    int32_t position, duration; /* seconds; duration 0 for a stream */
+    int32_t bitrate;            /* bits a second */
+    char title[64];             /* the file's tags or the stream's title, "" until known */
+    char artist[48];            /* the file's tags or the station's name */
+} pxl_play_t;
+PXL_IMPORT("play_url")    int  pxl_play_url(const char* url);
+PXL_IMPORT("play_file")   int  pxl_play_file(const char* path);
+/** Pauses, or goes on if paused. */
+PXL_IMPORT("play_pause")  void pxl_play_pause(void);
+/** Stops; the app's own sounds play again. */
+PXL_IMPORT("play_stop")   void pxl_play_stop(void);
+/** To a second of a file (not a stream). */
+PXL_IMPORT("play_seek")   void pxl_play_seek(int seconds);
+PXL_IMPORT("play_status") int  pxl_play_status_raw(void* out, int bytes);
+static inline int pxl_play_status(pxl_play_t* s){ return pxl_play_status_raw(s, (int)sizeof(pxl_play_t)); }   /* returns state */
+/** The device volume, 0-21: the owner's setting, which the knob changes. Setting it keeps it, as the knob does. */
+PXL_IMPORT("volume")      int  pxl_volume(void);
+PXL_IMPORT("set_volume")  void pxl_set_volume(int volume);
+
+/* The owner's files (0.13): the microSD card ("sd/...") and the USB drive ("usb/...") as the owner keeps them, for
+ * music and photo players, readers and recorders. Needs "permissions": ["userFiles"] in app.json; an app with it can't
+ * have "net", "ownerNet" or "dataGroup", and can't use pxl_say or pxl_share: nothing it reads can leave Pixlpal.
+ *   Paths go down from a drive's root: "sd/Music/Album/01.mp3". No "..", no hidden names (starting with '.'), and
+ *   never into Pixlpal's own folder ("pixlpal") or "System Volume Information" (PXL_USER_BAD). Names are as the drive
+ *   has them (long names too); FAT32 drives only.
+ *   The app reads anything else there, and writes only in its own folder: "Pixlpal Apps/<its id>" on each drive,
+ *   which the owner can open on a computer. pxl_user_write and pxl_user_remove take "sd/name" or "usb/name" for a
+ *   file there (names of letters, digits, ' ', '_', '-' and '.', not first, up to 63 characters); read it back as
+ *   "sd/Pixlpal Apps/<its id>/name". Files are as written (not encrypted): don't keep keys there.
+ *   pxl_user_list(folder, start, out, size)  the folder's entries from the start-th on, as lines
+ *       "name<TAB>bytes<TAB>time<TAB>F
+" (D for a folder; time: the last write, Unix seconds). Folder "" lists the
+ *       drives that are in ("sd", "usb"). Returns the bytes written to out (a list that doesn't fit is cut at a line:
+ *       call again with start past the lines you got), or a PXL_USER_ reason.
+ *   pxl_user_size(path)                       the file's size, or a reason.
+ *   pxl_user_read(path, offset, data, bytes)  up to bytes (64 KB) from offset: the bytes read, 0 past the end.
+ *   pxl_user_write(name, data, bytes, flags)  replaces the file, or adds to its end with PXL_USER_APPEND; up to 64 KB a
+ *       call, a file up to 64 MB, and 32 MB of the card always left free. Returns bytes, or a reason.
+ *   pxl_user_remove(name)                     0, or a reason.
+ * A card or drive taken out mid-way: calls return PXL_USER_MISSING until it is back. */
+enum { PXL_USER_MISSING = -1, PXL_USER_NOT_ALLOWED = -2, PXL_USER_BAD = -3, PXL_USER_FULL = -4, PXL_USER_FAILED = -5 };
+#define PXL_USER_APPEND 1
+PXL_IMPORT("user_list")   int pxl_user_list(const char* folder, int start, char* out, int size);
+PXL_IMPORT("user_size")   int pxl_user_size(const char* path);
+PXL_IMPORT("user_read")   int pxl_user_read(const char* path, int offset, void* data, int bytes);
+PXL_IMPORT("user_write")  int pxl_user_write(const char* name, const void* data, int bytes, int flags);
+PXL_IMPORT("user_remove") int pxl_user_remove(const char* name);
+
+/* The microphones' sound (0.13): for tuners, clap and whistle detectors, visualisers, recorders and voice notes kept
+ * on the card. Needs "permissions": ["micRaw"] in app.json; as with "userFiles", such an app can't have the internet,
+ * a "dataGroup", pxl_say or pxl_share, so what it hears stays on Pixlpal. The microphone light shows while it listens.
+ * Both microphones mixed, 16 kHz, 16-bit, no automatic gain (pxl_mic_level then comes from the same sound). Pixlpal
+ * keeps the last second for the app: read at least that often, or the oldest samples are lost. What the speakers play
+ * is heard too (there is no echo cancelling here). */
+/** The oldest samples not read yet, up to count. Returns how many (0: none since the last call), or PXL_MIC_NOT_ALLOWED,
+ *  PXL_MIC_UNAVAILABLE. The first call starts listening. */
+PXL_IMPORT("mic_read")  int pxl_mic_read_raw(void* out, int bytes);
+static inline int pxl_mic_read(int16_t* out, int count){ return pxl_mic_read_raw(out, count * 2); }
+/** The spectrum since the last call (energy averaged over each 32 ms meanwhile) as count bands (1-64) spaced evenly
+ *  on a log scale from 50 Hz to 8 kHz, each 0-255: 0 is -96 dBFS or less, 255 is 0 dBFS (a full-scale tone in the
+ *  band). Returns count, or PXL_MIC_STARTING (before the first 32 ms), _NOT_ALLOWED, _UNAVAILABLE. */
+PXL_IMPORT("mic_bands") int pxl_mic_bands(uint8_t* out, int count);
 
 /* A line in Pixlpal's log (the serial monitor). */
 PXL_IMPORT("log")       void pxl_log(const char* text);

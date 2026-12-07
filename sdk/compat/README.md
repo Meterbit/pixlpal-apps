@@ -24,6 +24,7 @@ with the C and C++ libraries, this layer (`include/`, `src/`) and ArduinoJson.
 | `snd_Play`, `snd_Say`, `mtb_Silent_Mode`, `mtb_Clock_24h`, time, `localtime_r` | `pxl_sound`, `pxl_say`, `pxl_silent`, `pxl_clock_24h`, `pxl_time` |
 | The sound mixer `snd_Mix_*` and the focus sounds' names (`snd_Ambient_Name`) | `pxl_ambient`, `pxl_mix`, `pxl_mix_state` (API 0.12); Pixlpal runs the mixer and stops it when the app closes |
 | The loudness meter `mtb_Audio_Meter_*` | `pxl_mic_level` (API 0.12, `"permissions": ["micLevel"]`) |
+| The microphones' sound `mtb_Audio_Stream_*` | `pxl_mic_read`, `pxl_mic_bands`, `pxl_mic_level` (API 0.13, `"permissions": ["micRaw"]`: no internet) |
 | USB keyboard and mouse (`mtb_Usb_Input_Read`...) | A queue `pxl_input` fills |
 | Brightness, opening other apps, `statusBarNotif`, `Mtb_ScrollText_t`, `Mtb_FixedText_t` | `pxl_brightness*`, `pxl_open_app`, `pxl_status_text`; the ticker scrolled by Pixlpal (`pxl_ticker`) in an app that says `"api": "0.7"`, otherwise drawn by the layer; the text widget drawn by the layer |
 | Tasks (`xTaskCreatePinnedToCore`) | Pixlpal tasks (`pxl_task_start`, API 0.6): see below |

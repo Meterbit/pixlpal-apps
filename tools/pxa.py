@@ -28,10 +28,10 @@ MAX_WASM = 512 * 1024
 # The device keeps these in fixed fields (mtb_app_package.h): longer ones would be cut.
 LIMITS = {"id": 47, "name": 39, "version": 15, "author": 31}
 HOST_FORMAT = re.compile(r"^(http://)?(\*\.)?[a-z0-9-]+(\.[a-z0-9-]+)+$")    # api.example.com, *.example.org, http://plain.example.net
-API_VERSION = "0.12"                                                  # the newest Pixlpal App API
+API_VERSION = "0.13"                                                  # the newest Pixlpal App API
 # Permissions (app.json "permissions"), by the API version that added them (firmware: mtb_wasm.h MTB_WASM_PERM_...).
-PERMISSIONS = {"micLevel": "0.12"}
-# The ones that may never go with the internet; reserved for later APIs ("micRaw", "userFiles").
+PERMISSIONS = {"micLevel": "0.12", "micRaw": "0.13", "userFiles": "0.13"}
+# The ones that may never go with the internet, nor with a "dataGroup" (whose folder an app with the internet could read).
 OFFLINE_ONLY = {"micRaw", "userFiles"}
 ID_FORMAT = re.compile(r"^[a-z0-9]+(\.[a-z0-9][a-z0-9-]*)+$")      # com.example.weather
 VERSION_FORMAT = re.compile(r"^\d+(\.\d+){0,3}$")                 # 1.0.0
@@ -142,6 +142,8 @@ def manifest_problems(m):
             offline = [p for p in perms if p in OFFLINE_ONLY]
             if offline and (m.get("net") or m.get("ownerNet")):
                 out.append(f"\"{offline[0]}\" can't go with the internet (\"net\" or \"ownerNet\"): Pixlpal never allows both")
+            if offline and m.get("dataGroup"):
+                out.append(f"\"{offline[0]}\" can't go with a \"dataGroup\": an app of the group with the internet could read its folder")
     if "kit" in m and m["kit"] != "compat":
         out.append("\"kit\" is \"compat\" (the firmware's app framework) or left out")
     elif m.get("kit") == "compat" and isinstance(m.get("api"), str) and VERSION_FORMAT.match(m["api"]) and version_key(m["api"]) < version_key("0.6"):

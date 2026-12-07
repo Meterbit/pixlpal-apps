@@ -1,0 +1,9 @@
+{
+  "id": "com.meterbit.example.file-player",
+  "name": "File Player",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.13",
+  "permissions": ["userFiles"],
+  "about": "An example of the owner's files (API 0.13): lists the music on the microSD card, plays it, and keeps a list of what played in its own folder."
+}

@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "sequence": 24,
-  "generated": "2026-11-30T13:42:18Z",
+  "sequence": 25,
+  "generated": "2026-12-07T07:16:30Z",
   "baseUrl": "https://raw.githubusercontent.com/Meterbit/pixlpal-apps/main/catalogue/",
   "categories": {
     "clocks": "Clocks & Timers",
@@ -1197,6 +1197,25 @@
       "source": "apps/com.meterbit.queue-board"
     },
     {
+      "id": "com.meterbit.quiet-meter",
+      "name": "Quiet Meter",
+      "version": "1.0.0",
+      "author": "Meterbit Cyb",
+      "about": "A sound-level light for offices, libraries and classrooms: green while it's calm, amber as it rises, red when it's too loud, with a nudge after a minute above the limit. It shows the last ten minutes and today's quietest and loudest hours. It only measures loudness: nothing is recorded or sent.",
+      "category": "productivity",
+      "appID": "21/1",
+      "api": "0.12",
+      "net": [],
+      "size": 100457,
+      "sha256": "92d91516c869de68ccfc762beef9f72bd8f910fba465d0c045ec7a6979cc9b08",
+      "package": "packages/com.meterbit.quiet-meter/1.0.0.pxa",
+      "icon": "icons/com.meterbit.quiet-meter.png",
+      "source": "apps/com.meterbit.quiet-meter",
+      "permissions": [
+        "micLevel"
+      ]
+    },
+    {
       "id": "com.meterbit.release-board",
       "name": "Release Countdown",
       "version": "1.0.0",
@@ -1632,6 +1651,22 @@
       "package": "packages/com.meterbit.water-breaks/1.0.0.pxa",
       "icon": "icons/com.meterbit.water-breaks.png",
       "source": "apps/com.meterbit.water-breaks"
+    },
+    {
+      "id": "com.meterbit.workout-focus",
+      "name": "Workout & Focus",
+      "version": "1.0.0",
+      "author": "Meterbit Cyb",
+      "about": "Interval workouts (Tabata, HIIT, the 7-minute workout, EMOM, stretching and your own) with a big countdown, beeps and spoken cues, and focus sessions with rain, café or noise made on Pixlpal, a daily goal and streaks.",
+      "category": "health",
+      "appID": "14/1",
+      "api": "0.12",
+      "net": [],
+      "size": 136288,
+      "sha256": "f702f8665b97e8bee4ddf16baa872e2fdd4faec362cb89610e223bb6be1f9d06",
+      "package": "packages/com.meterbit.workout-focus/1.0.0.pxa",
+      "icon": "icons/com.meterbit.workout-focus.png",
+      "source": "apps/com.meterbit.workout-focus"
     },
     {
       "id": "com.meterbit.world-clock",

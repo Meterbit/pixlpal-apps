@@ -11,7 +11,7 @@ to know a little C. You don't need to know WebAssembly or anything about Pixlpal
 6. [What your app can call](#what-your-app-can-call)
 7. [The phone page](#the-phone-page)
 8. [The internet](#the-internet)
-9. [Permissions: the microphone, and what is coming](#permissions-the-microphone-and-what-is-coming)
+9. [Permissions: the microphone and the owner's files](#permissions-the-microphone-and-the-owners-files)
 10. [What apps can and can't do](#what-apps-can-and-cant-do)
 11. [Limits](#limits)
 12. [Writing C without a C library](#writing-c-without-a-c-library), [or with one, and C++](#c-the-c-library-and-loop-style-apps)
@@ -260,8 +260,36 @@ pxl_mix(go, 3, 8, 0);                                           /* a beep at onc
 pxl_say("Ten seconds left", "en");                              /* the rain fades for it */
 ```
 
-**The microphone (0.12)**: `pxl_mic_level()`, the room's loudness. It needs a permission: see
-[Permissions](#permissions-the-microphone-and-what-is-coming).
+**Playback (0.13).** Long audio through Pixlpal's player: music, radio, podcasts, audio books. MP3, AAC/M4A, FLAC,
+Ogg Vorbis, Opus and WAV.
+
+| Call | What it does |
+|---|---|
+| `pxl_play_url(url)` | Plays a stream or file (http or https; PLS, M3U and HLS playlists too) from a host your app may reach, as its requests: `net`, and with `ownerNet` the sites its owner allows. No permission. Returns 1, or `PXL_PLAY_NOT_ALLOWED`, `PXL_PLAY_BAD` or `PXL_PLAY_OFFLINE`. |
+| `pxl_play_file(path)` | Plays a file of the owner's, such as `"sd/Music/song.mp3"`. Needs `userFiles` ([Permissions](#permissions-the-microphone-and-the-owners-files)). Returns 1, or `PXL_PLAY_NOT_ALLOWED`, `PXL_PLAY_BAD` or `PXL_PLAY_MISSING`. |
+| `pxl_play_status(&s)` | Fills a `pxl_play_t`: `state`, `position` and `duration` in seconds (0 for a stream), `bitrate`, and `title` and `artist` from the file's tags or the stream. Returns the state: `PXL_PLAY_STOPPED`, `_CONNECTING`, `_PLAYING`, `_PAUSED`, `_ENDED` or `_FAILED`. |
+| `pxl_play_pause()` | Pauses, or goes on if paused |
+| `pxl_play_seek(seconds)` | Jumps within a file (not a stream) |
+| `pxl_play_stop()` | Stops |
+| `pxl_volume()`, `pxl_set_volume(v)` | The device volume, 0-21: the owner's setting, which the knob changes. Setting it keeps it. |
+
+Nothing waits: a start returns at once and the player connects meanwhile, so call `pxl_play_status` each frame and
+show "Connecting" until it says playing. A new start replaces what plays. While the player plays, it has the speakers:
+your app's `pxl_sound`, mixer and speech are silent until `pxl_play_stop`. Like a sound session, playback is something
+the owner chose in your app, so it plays in Silent Mode, and it stops when your app closes. A playlist or a redirect
+may lead on to hosts that aren't in your `net` (radio stations' often do): that's allowed for playback only.
+
+```c
+pxl_play_url("https://ice1.somafm.com/groovesalad-128-mp3");    /* with "ice1.somafm.com" in net */
+pxl_play_t s;
+if (pxl_play_status(&s) == PXL_PLAY_PLAYING) pxl_text(4, 100, PXL_FONT_SMALL, PXL_LEFT, PXL_WHITE, PXL_CLEAR, s.title);
+```
+
+**The microphone**: `pxl_mic_level()`, the room's loudness (0.12), and from 0.13 the sound itself, `pxl_mic_read()`
+and `pxl_mic_bands()`. They need a permission: see [Permissions](#permissions-the-microphone-and-the-owners-files).
+
+**The owner's files (0.13)**: `pxl_user_list()`, `pxl_user_read()`, `pxl_user_write()` and the rest: the owner's
+music, photos and documents on the card or USB drive. They need a permission too.
 
 **Saved data.** One block of up to `PXL_SAVE_MAX` (1024) bytes, kept across restarts and updates:
 
@@ -413,7 +441,7 @@ PXL_EXPORT("pxl_http_done") void pxl_http_done(int id, int status, int length){
   header or the URL. It can only ever reach the hosts you listed. Never put your own key in an app's source: anyone
   can read it there.
 
-## Permissions: the microphone, and what is coming
+## Permissions: the microphone and the owner's files
 
 Some parts of Pixlpal need a **permission**, named in app.json's `permissions`. The phone shows it on the app's store
 page before the owner installs, in plain words. Pixlpal refuses to install an app that asks for one its firmware
@@ -422,16 +450,24 @@ doesn't have, and the build refuses one it doesn't know. A permission only ever 
 | Permission | API | What the app gets | What it never gets |
 |---|---|---|---|
 | `micLevel` | 0.12 | `pxl_mic_level()`: the room's loudness in dB × 10 (about 30 for a quiet room to 100 for a shout), averaged over each 100 ms | The sound itself: no samples, no frequencies, nothing that could be speech |
+| `micRaw` | 0.13 | The microphones' sound: `pxl_mic_read()` (16 kHz samples), `pxl_mic_bands()` (a spectrum) and `pxl_mic_level()` | The internet, or any other way off Pixlpal (see below) |
+| `userFiles` | 0.13 | The owner's files on the microSD card and USB drive: list, read and play them; write in its own folder there | Pixlpal's own folder (installed apps, other apps' data), and the internet or any other way off Pixlpal |
 
-`pxl_mic_level()` starts listening at its first call and returns `PXL_MIC_STARTING` (-1) for the first 100 ms.
-Without the permission it returns `PXL_MIC_NOT_ALLOWED` (-2), and `PXL_MIC_UNAVAILABLE` (-3) if the microphones are
-busy or missing. Each call returns the energy averaged since the last one, so call it once a frame or once a second,
-as you like: nothing is missed. The figure is approximate: Pixlpal's microphones aren't calibrated, so show it as a
-guide, not a measurement.
+**What an app hears or reads stays on Pixlpal.** An app with `micRaw` or `userFiles` can't have the internet (`net` or
+`ownerNet`), can't share a folder with your other apps (`dataGroup`, as one of them could have the internet), and
+`pxl_say` (the text goes to Google) and `pxl_share` (the assistant's briefing goes to OpenAI) do nothing in it. That's
+checked when the app is built, when it's reviewed, when it's installed, and as it runs. It can still show what it
+found on the screen and on its phone page, which only reach the owner.
 
 While your app listens, **a red microphone light** shows on Pixlpal's status bar, and listening stops when your app
 closes. A full-screen app has no status bar, so Pixlpal draws a small red dot near the top-right corner instead, on top of
 whatever the app draws: keep nothing important under it. Owners can always see when an app hears them.
+
+**The loudness (`micLevel`).** `pxl_mic_level()` starts listening at its first call and returns `PXL_MIC_STARTING`
+(-1) for the first 100 ms. Without the permission it returns `PXL_MIC_NOT_ALLOWED` (-2), and `PXL_MIC_UNAVAILABLE`
+(-3) if the microphones are busy or missing. Each call returns the energy averaged since the last one, so call it once
+a frame or once a second, as you like: nothing is missed. The figure is approximate: Pixlpal's microphones aren't
+calibrated, so show it as a guide, not a measurement.
 
 ```json
 "api": "0.12",
@@ -443,17 +479,69 @@ int lv = pxl_mic_level();
 if (lv >= 0 && lv > 850) pxl_text(PXL_W / 2, 64, PXL_FONT_LARGE, PXL_CENTRE, PXL_RED, PXL_CLEAR, "Too loud!");
 ```
 
-**Coming in later releases** (not in 0.12; the build refuses them for now). Both keep the owner's data on Pixlpal, so
-an app with either one can't use the internet at all: no `net`, no `ownerNet`. That's checked when the app is built,
-when it's reviewed, and when it's installed.
+**The sound (`micRaw`, 0.13).** For tuners, clap and whistle detectors, visualisers, and recorders that keep voice
+notes on the card. Both microphones mixed, 16 kHz, 16-bit, with no automatic gain.
 
-| Permission | What it will give |
+| Call | What it does |
 |---|---|
-| `userFiles` | The owner's own files on the microSD card or USB drive, in the folders the owner picks: reading, writing, playing audio files |
-| `micRaw` | The microphone's sound, for tuners, spectrum displays and sound-reactive light shows, never leaving Pixlpal |
+| `pxl_mic_read(out, count)` | The oldest samples not read yet, up to `count`. Returns how many (0: none since the last call), or `PXL_MIC_NOT_ALLOWED` / `_UNAVAILABLE`. Pixlpal keeps the last second: read at least that often (every frame is easiest), or the oldest samples are lost. |
+| `pxl_mic_bands(out, count)` | The spectrum since the last call, as `count` bands (1-64) spaced evenly on a log scale from 50 Hz to 8 kHz, each 0-255: 0 is -96 dBFS or less, 255 is 0 dBFS (a full-scale tone in the band). Energy averaged over each 32 ms, so nothing is missed between calls. `PXL_MIC_STARTING` for the first 32 ms. |
+| `pxl_mic_level()` | The loudness, as above, from the same sound |
 
-Your app's **own** files (a folder for it, and playing audio files kept there) and **streaming audio** from the hosts
-in your `net` will come without a permission, as they don't touch the owner's data.
+The first call of any of them starts listening. The microphones also hear what Pixlpal's speakers play: there's no
+echo cancelling for apps.
+
+```json
+"api": "0.13",
+"permissions": ["micRaw"]
+```
+
+```c
+static int16_t samples[1024];
+static uint8_t bands[32];
+int n;
+while ((n = pxl_mic_read(samples, 1024)) > 0) { /* every sample since the last frame */ }
+if (pxl_mic_bands(bands, 32) == 32) { /* draw 32 bars, bands[i] * height / 255 */ }
+```
+
+**The owner's files (`userFiles`, 0.13).** For music and photo players, readers, and recorders and loggers whose
+files the owner takes to a computer. The files are the owner's, as they keep them: not encrypted, FAT32 drives only.
+
+- **Paths** start with the drive, `"sd/"` for the microSD card or `"usb/"` for the USB drive, and go down from its
+  root: `"sd/Music/Album/01 Song.mp3"`. No `..`, no hidden names (starting with `.`), and never into Pixlpal's own
+  folder (`pixlpal`) or `System Volume Information`: those return `PXL_USER_BAD`. Long names work.
+- **Reading** covers every other file on the drive. **Writing** is only in the app's own folder, `Pixlpal Apps/<its
+  id>` on each drive: `pxl_user_write("sd/notes.txt", ...)` writes `sd/Pixlpal Apps/com.you.app/notes.txt`, which
+  the owner can open on a computer. Read it back with that full path.
+
+| Call | What it does |
+|---|---|
+| `pxl_user_list(folder, start, out, size)` | The folder's entries from the `start`-th on, as lines `name<TAB>bytes<TAB>time<TAB>F` (`D` for a folder; time: the last write, Unix seconds). Folder `""` lists the drives that are in (`sd`, `usb`). Returns the bytes written to `out`. A list that doesn't fit is cut at a line: call again with `start` past the lines you got. |
+| `pxl_user_size(path)` | The file's size |
+| `pxl_user_read(path, offset, data, bytes)` | Up to `bytes` (64 KB) from `offset`: the bytes read, 0 past the end. Read a big file in pieces. |
+| `pxl_user_write(name, data, bytes, flags)` | In its own folder (`name` like `"sd/rec 1.wav"`: letters, digits, space, `_`, `-`, `.`, up to 63 characters): replaces the file, or adds to its end with `PXL_USER_APPEND`. Up to 64 KB a call, a file up to 64 MB, and 32 MB of the card always left free. |
+| `pxl_user_remove(name)` | Removes a file in its own folder |
+| `pxl_play_file(path)` | Plays an audio file ([Playback](#what-your-app-can-call)) |
+
+They return `PXL_USER_MISSING` (-1) for no such file or folder, or a drive that isn't in; `_NOT_ALLOWED` (-2) without
+the permission; `_BAD` (-3) for a path that isn't allowed; `_FULL` (-4) and `_FAILED` (-5) when writing. A picture
+read from the drive can go straight to `pxl_image` (up to 256 KB).
+
+```json
+"api": "0.13",
+"permissions": ["userFiles"]
+```
+
+```c
+static char list[4096];
+int n = pxl_user_list("sd/Music", 0, list, sizeof(list));     /* "01 Song.mp3\t4210688\t1733500000\tF\n..." */
+pxl_play_file("sd/Music/01 Song.mp3");
+pxl_user_write("sd/played.txt", "01 Song.mp3\n", 12, PXL_USER_APPEND);
+```
+
+Your app's **own** files (`pxl_file_...`, its flash folder and its `card/` folder) need no permission, and nor does
+streaming from the hosts in your `net`: neither touches the owner's data. Examples of all three permissions' calls
+are in [examples/](../examples): `file-player`, `mic-bands` and `stream-player`.
 
 ## What apps can and can't do
 
@@ -467,6 +555,9 @@ catalogue app's source code before signing it ([CONTRIBUTING.md](../CONTRIBUTING
 - Games played with the knob and buttons, with sounds
 - Focus, sleep and workout aids: focus sounds, beeps on the second, melodies and spoken cues, in Silent Mode too (0.12)
 - Sound meters, noise lights and "too loud" warnings from the room's loudness (`micLevel`, 0.12)
+- Radio, podcast and music players streaming from your hosts (0.13)
+- Music and photo players, readers, recorders and loggers on the owner's card or USB drive (`userFiles`, 0.13)
+- Tuners, clap and whistle detectors, spectrum displays and sound-reactive lights from the microphones' sound (`micRaw`, 0.13)
 - Spoken announcements (Google's text to speech, so the text goes to Google: say so in your app's description)
 - Pictures and animations: drawn, from your package, or downloaded from your hosts
 
@@ -475,13 +566,14 @@ catalogue app's source code before signing it ([CONTRIBUTING.md](../CONTRIBUTING
 | Not possible | Why |
 |---|---|
 | Run, play sound or listen while another app is on the screen | Apps run only on the screen. Reminders that must fire whatever is on the screen stay built in (Medicine). |
-| Hear the sound itself: record, recognise speech or music, measure pitch | Only the loudness, for now (`micRaw`, later, will keep the sound on Pixlpal with no internet) |
-| Send the microphone's sound or the owner's files anywhere | `micRaw` and `userFiles` will never be allowed together with the internet |
+| Send the microphone's sound or the owner's files anywhere | An app with `micRaw` or `userFiles` has no internet, no `dataGroup`, no speech and no sharing: what it hears or reads stays on Pixlpal |
+| Recognise speech in the cloud, or transcribe a recording | That needs the internet, which `micRaw` never has. On-device recognition isn't in the App API. |
+| Read Pixlpal's own folder on the card, or another app's files | Installed apps, their data and caches are Pixlpal's (`pixlpal`); each app's own files are encrypted for it alone |
+| Write over the owner's files | `userFiles` writes only in the app's own folder, `Pixlpal Apps/<its id>` |
 | Reach any host not named in `net` or allowed by the owner | Every request is checked against the list. Owners see your hosts before they install. |
 | Hold the owner's passwords, OAuth sign-ins or a shared API key | No secrets in apps: owners type their own keys on the phone page; OAuth sign-ins (Spotify, Google, Strava...) need Meterbit's sign-in server, so those apps stay built in |
 | Read other apps' saved data, the Wi-Fi password, the owner's account or other settings | Each app has its own saved block and nothing else; a `dataGroup` shares a folder only between apps by the same developer |
 | Send email (SMTP) or open a server on Pixlpal | Not in the App API |
-| Play long audio: music, radio, podcasts, audio files | Not yet: your own files and streaming from your hosts are coming. Until then, the built-in Internet Radio and audio apps do it. |
 | Use Bluetooth, USB, the camera port or the GPIO pins directly | The hardware stays Pixlpal's; apps use what the API offers |
 | Run more than about a second at a time, or use over 128 KB of memory | Pixlpal stays responsive whatever an app does: see [Limits](#limits) |
 
@@ -498,7 +590,9 @@ If your idea needs one of these, tell us in an issue: the API grows with what de
 | Text | 64 characters per `pxl_text` |
 | Saved data | 1 KB |
 | Sound | 40 notes per `pxl_sound`; 12 per `pxl_mix` tone, 64 per melody |
-| Microphone | the level only, every 100 ms, with `"permissions": ["micLevel"]` |
+| Microphone | the level every 100 ms (`micLevel`); 16 kHz samples, a second kept, and up to 64 bands every 32 ms (`micRaw`) |
+| The owner's files | 64 KB a read or write call; a written file up to 64 MB, only in the app's own folder; 32 MB of the card left free |
+| Playback | one stream or file at a time, from the hosts in `net` or the owner's files |
 | Phone command JSON | 512 bytes |
 | Installed apps | 24 on one Pixlpal |
 | Internet | one request at a time, 30 a minute, answers up to 64 KB, POST bodies up to 8 KB, only the hosts in `net` |
@@ -672,7 +766,7 @@ its `api`. A Pixlpal with older software refuses an app that needs a newer API, 
 | `category` | catalogue | Where the phone app lists it, beside the built-in apps of that category: `clocks`, `calendars`, `news`, `weather`, `sports`, `audio`, `kids`, `games`, `productivity`, `ai`, `notifications`, `markets`, `art`, `maker`, `home`, `learning`, `travel`, `faith`, `health`, `tools` or `other` (only under Installed on Pixlpal). Personal apps can have one too. |
 | `net` | no | The hosts the app reaches over the internet: `["api.example.com", "*.example.org"]`, and (0.5) `"http://host"` for one with no https. Up to 8 (24 with `api` 0.5). |
 | `ownerNet` | no | `true` (0.5): it may also reach the sites its owner allows on the phone ([The internet](#the-internet)) |
-| `permissions` | no | What else of Pixlpal's it uses (0.12): `["micLevel"]`. Shown on the phone before installing ([Permissions](#permissions-the-microphone-and-what-is-coming)) |
+| `permissions` | no | What else of Pixlpal's it uses: `"micLevel"` (0.12), `"micRaw"`, `"userFiles"` (0.13). Shown on the phone before installing ([Permissions](#permissions-the-microphone-and-the-owners-files)) |
 | `screen` | no | `"full"` (the default) or `"statusbar"`: the app runs below Pixlpal's status bar (rows 10 and down are its) |
 | `libc` | no | `true`: a C app built with the C library (C++ apps always are) |
 | `kit` | no | `"compat"`: built with the compat layer, the firmware's app framework |
