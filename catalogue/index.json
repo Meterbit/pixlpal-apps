@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "sequence": 25,
-  "generated": "2026-12-07T07:16:30Z",
+  "sequence": 26,
+  "generated": "2026-12-07T09:41:29Z",
   "baseUrl": "https://raw.githubusercontent.com/Meterbit/pixlpal-apps/main/catalogue/",
   "categories": {
     "clocks": "Clocks & Timers",
@@ -647,37 +647,37 @@
     {
       "id": "com.meterbit.gnews",
       "name": "GNews Headlines",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "Meterbit Cyb",
       "about": "Headlines by topic or country from GNews, as cards or a list. Needs your free GNews key.",
       "category": "news",
       "appID": "1/0",
-      "api": "0.6",
+      "api": "0.9",
       "net": [
         "gnews.io"
       ],
-      "size": 130822,
-      "sha256": "31510e4eb34f65f651e632d55a3226d319c4619b4b2cbfb527d8e8c321d83d63",
-      "package": "packages/com.meterbit.gnews/1.1.0.pxa",
+      "size": 133798,
+      "sha256": "2d88b414c328e6eb388cebf1486dbbcff4b23274df33ca849aa0121ba9fe69e2",
+      "package": "packages/com.meterbit.gnews/1.2.0.pxa",
       "icon": "icons/com.meterbit.gnews.png",
       "source": "apps/com.meterbit.gnews"
     },
     {
       "id": "com.meterbit.google-weather",
       "name": "Google Weather",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "Meterbit Cyb",
       "about": "The weather from Google: now, by the hour and the coming days, with alerts. Needs your Google Maps Platform key.",
       "category": "weather",
       "appID": "3/2",
-      "api": "0.6",
+      "api": "0.9",
       "net": [
         "weather.googleapis.com",
         "maps.googleapis.com"
       ],
-      "size": 160720,
-      "sha256": "65b0026471d936ee045e1e9967bb59ac2b6d9c0bf215ee4e3c40302bfcd5ffbe",
-      "package": "packages/com.meterbit.google-weather/1.1.0.pxa",
+      "size": 163966,
+      "sha256": "38b7a86e35422b8c2b50d7b990ecc226a4dc14aae07c0b1fdd48049ef9b1cfff",
+      "package": "packages/com.meterbit.google-weather/1.2.0.pxa",
       "icon": "icons/com.meterbit.google-weather.png",
       "source": "apps/com.meterbit.google-weather"
     },
@@ -968,18 +968,18 @@
     {
       "id": "com.meterbit.news-api",
       "name": "News API",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "Meterbit Cyb",
       "about": "Top headlines by country, category or source from NewsAPI.org. Needs your NewsAPI key.",
       "category": "news",
       "appID": "1/2",
-      "api": "0.6",
+      "api": "0.9",
       "net": [
         "newsapi.org"
       ],
-      "size": 127425,
-      "sha256": "af80ef38a934c79cdf590365760d7831bafb7455ad2d5755e6369dc2fc92cd07",
-      "package": "packages/com.meterbit.news-api/1.1.0.pxa",
+      "size": 130381,
+      "sha256": "365df21f7ae64cc91a0397bf3792ab4b6093bd0cde21e21cf45591b030618367",
+      "package": "packages/com.meterbit.news-api/1.2.0.pxa",
       "icon": "icons/com.meterbit.news-api.png",
       "source": "apps/com.meterbit.news-api"
     },
@@ -1094,39 +1094,39 @@
     {
       "id": "com.meterbit.open-meteo",
       "name": "Open-Meteo",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "Meterbit Cyb",
       "about": "The weather now and the coming days from Open-Meteo, free and with no key: temperature, rain, wind, UV and air quality where you are.",
       "category": "weather",
       "appID": "3/1",
-      "api": "0.6",
+      "api": "0.9",
       "net": [
         "api.open-meteo.com",
         "air-quality-api.open-meteo.com",
         "geocoding-api.open-meteo.com"
       ],
-      "size": 165310,
-      "sha256": "6f947b97bc5745d60f6823ee257212fca2137711d51e49a91d8e3eefa6d8ab43",
-      "package": "packages/com.meterbit.open-meteo/1.1.0.pxa",
+      "size": 168595,
+      "sha256": "6f40cdd65992a091e766f42801f1ee82b55f8c4775ea44d47c122258c2e9ba9b",
+      "package": "packages/com.meterbit.open-meteo/1.2.0.pxa",
       "icon": "icons/com.meterbit.open-meteo.png",
       "source": "apps/com.meterbit.open-meteo"
     },
     {
       "id": "com.meterbit.openweather",
       "name": "OpenWeather",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "Meterbit Cyb",
       "about": "The weather now, by the hour and the coming days from OpenWeather, with alerts, air quality and UV. Needs your free OpenWeather key.",
       "category": "weather",
       "appID": "3/0",
-      "api": "0.6",
+      "api": "0.9",
       "net": [
         "api.openweathermap.org",
         "pro.openweathermap.org"
       ],
-      "size": 170220,
-      "sha256": "21ac42251abeb0d9f66a70df63c4977c6d9ecea4a747e6801858b6f149c719bc",
-      "package": "packages/com.meterbit.openweather/1.1.0.pxa",
+      "size": 173505,
+      "sha256": "529df2dc23e029fb4469c764654e8b5c9f8696c06d8ee9cf9e0b9ee821bc955f",
+      "package": "packages/com.meterbit.openweather/1.2.0.pxa",
       "icon": "icons/com.meterbit.openweather.png",
       "source": "apps/com.meterbit.openweather"
     },
@@ -1257,12 +1257,12 @@
     {
       "id": "com.meterbit.rss-reader",
       "name": "RSS Reader",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "author": "Meterbit Cyb",
       "about": "Headlines from up to seven news feeds you choose: BBC, Al Jazeera, NPR, the Guardian, tech and Nigerian news, or any RSS or Atom feed by its address.",
       "category": "news",
       "appID": "1/1",
-      "api": "0.6",
+      "api": "0.9",
       "net": [
         "feeds.arstechnica.com",
         "feeds.bbci.co.uk",
@@ -1285,9 +1285,9 @@
         "www.vanguardngr.com",
         "www.wired.com"
       ],
-      "size": 130633,
-      "sha256": "fd3125b9a6c0dd9ea0827b302f6ffbf00a035b3a579df680007a30c6e2c25ecf",
-      "package": "packages/com.meterbit.rss-reader/1.1.0.pxa",
+      "size": 133578,
+      "sha256": "2418851506c5b75ef97fec5c77bc7020a3c7e73171796390ee5d6e9eaace5329",
+      "package": "packages/com.meterbit.rss-reader/1.2.0.pxa",
       "icon": "icons/com.meterbit.rss-reader.png",
       "source": "apps/com.meterbit.rss-reader",
       "ownerNet": true
