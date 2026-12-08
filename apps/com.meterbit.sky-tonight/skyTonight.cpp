@@ -287,6 +287,11 @@ static int64_t local_Midnight(time_t now){
     return (int64_t)mktime(&t);
 }
 
+/** Local calendar days from the day starting at @p midnight to the day @p at falls on: 0 today, 1 tomorrow. */
+static int local_Days_Until(int64_t midnight, int64_t at){
+    return (int)((local_Midnight((time_t)at) - midnight + 43200) / 86400);     // half a day over: a daylight-saving hour
+}
+
 static void make_Day(Sky_Day_t& d, time_t now, double lat, double lon){
     d.midnight = local_Midnight(now);
     d.lat = lat; d.lon = lon;
@@ -421,14 +426,14 @@ static void page_Sun_Moon(const Sky_Day_t& d, time_t now){
     snprintf(t, sizeof(t), "SETS %s", b);
     mtb_Kit_Text_Centre(cx, 90, Terminal4x6, KIT_LABEL, t, C_BG);
     if (d.nextFull){
-        const int days = (int)((d.nextFull - (int64_t)now) / 86400);
+        const int days = local_Days_Until(d.midnight, d.nextFull);
         if (phase > 0.47 && phase < 0.53) snprintf(t, sizeof(t), "FULL MOON NOW");
         else if (days == 0) snprintf(t, sizeof(t), "FULL MOON TONIGHT");
         else snprintf(t, sizeof(t), "FULL IN %d DAY%s", days, days == 1 ? "" : "S");
         mtb_Kit_Text_Centre(cx, 104, Terminal4x6, C_MOON, t, C_BG);
     }
     if (d.nextNew){
-        const int days = (int)((d.nextNew - (int64_t)now) / 86400);
+        const int days = local_Days_Until(d.midnight, d.nextNew);
         snprintf(t, sizeof(t), days ? "NEW IN %d DAY%s" : "NEW MOON TODAY", days, days == 1 ? "" : "S");
         mtb_Kit_Text_Centre(cx, 112, Terminal4x6, KIT_DIM, t, C_BG);
     }

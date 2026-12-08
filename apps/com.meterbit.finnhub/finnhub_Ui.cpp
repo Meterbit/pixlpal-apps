@@ -150,7 +150,9 @@ void fh_Ui_Draw_Hero(const Fh_Stock_t& stock, const Fh_Market_t& market, uint32_
         uint16_t chipColor = market.isOpen ? C_UP : (strcmp(market.session, "CLOSED") == 0 ? C_LABEL : C_AMBER);
         chipX = RIGHT_X - fh_Text_Width(Terminal6x8, market.session) - 5;
         mtb_Panel_Fill_Round_Rect(chipX, HERO_Y1, RIGHT_X, HERO_Y1 + 9, 2, chipColor);
-        fh_Text(chipX + 3, HERO_Y1 + 1, Terminal6x8, BLACK, market.session);
+        // The widget fills its background behind the text: give it the chip's colour, not black.
+        Mtb_FixedText_t chipText(chipX + 3, HERO_Y1 + 1, Terminal6x8, BLACK, chipColor);
+        chipText.mtb_Write_String(market.session);
     }
     char line[48] = "";
     if (stock.hasQuote && stock.quoteTime > 0){
@@ -372,12 +374,15 @@ static void fh_Draw_Page_Street(const Fh_Stock_t& stock){
     const int total = stock.strongBuy + stock.buy + stock.hold + stock.sell + stock.strongSell;
     char heading[16];
     snprintf(heading, sizeof(heading), "%d ANALYSTS", total);
-    fh_Text(leftX, PAGE_Y1, Terminal6x8, C_LABEL, (stock.hasAnalysts && total > 0) ? heading : "ANALYSTS");
+    if (!(stock.hasAnalysts && total > 0)) fh_Text(leftX, PAGE_Y1, Terminal6x8, C_LABEL, "ANALYSTS");
     if (stock.hasAnalysts && total > 0){
         const double score = (2.0 * stock.strongBuy + stock.buy - stock.sell - 2.0 * stock.strongSell) / total;
         const char* verdict = score >= 1.0 ? "STRONG BUY" : score >= 0.35 ? "BUY" : score > -0.35 ? "HOLD" : "SELL";
         const uint16_t verdictColor = score >= 0.35 ? C_UP : score > -0.35 ? C_AMBER : C_DOWN;
-        fh_Text_Right(leftEnd, PAGE_Y1, Terminal6x8, verdictColor, verdict);
+        const int16_t verdictX = fh_Text_Right(leftEnd, PAGE_Y1, Terminal6x8, verdictColor, verdict);
+        // "51 ANALYSTS" and "STRONG BUY" don't both fit the panel: then the heading is shortened.
+        if (leftX + fh_Text_Width(Terminal6x8, heading) + 5 > verdictX) snprintf(heading, sizeof(heading), "%d ANLST", total);
+        fh_Text(leftX, PAGE_Y1, Terminal6x8, C_LABEL, heading);
 
         struct { uint16_t count; uint16_t color; const char* label; } parts[5] = {
             {stock.strongBuy, FH_RGB(0, 200, 80), "SBUY"}, {stock.buy, FH_RGB(110, 210, 60), "BUY"}, {stock.hold, C_AMBER, "HOLD"},

@@ -332,7 +332,7 @@ static void draw(const Sol_Save_t& s, const Sol_Shared_t& d, uint32_t ms){
     const bool hasBatt = !isnan(f.battery) || !isnan(f.soc);
     // Nodes: the sun top left, the grid top right, the battery bottom left, the house bottom right.
     const int sx = 26, sy = 30, gx = 230, gy = 30, bx = 26, by = 100, hx = 230, hy = 100;
-    flow(sx + 12, sy + 6, f.pv, true, C_SUN, ms);
+    flow(sx + 6, sy + 13, f.pv, true, C_SUN, ms);     // from below the sun: the line passes under its "% OF" text
     flow(gx - 12, gy + 6, f.grid, f.grid > 0, f.grid > 0 ? C_BUY : C_SELL, ms);
     if (hasBatt) flow(bx + 14, by - 6, f.battery, f.battery > 0, C_BATT, ms);
     flow(hx - 12, hy - 6, f.load, false, C_HOME, ms);

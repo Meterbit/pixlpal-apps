@@ -98,7 +98,7 @@ static const char CC_UI_API[] = R"json({
       "type": "section",
       "id": "api",
       "title": "CoinCap API Key and Plan",
-      "subtitle": "A free key from pro.coincap.io; a paid plan is recognised by itself",
+      "subtitle": "A free key from pro.coincap.io; on a paid plan, set its credits",
       "collapsed": true,
       "widgets": [
         {
@@ -111,20 +111,19 @@ static const char CC_UI_API[] = R"json({
         },
         {
           "type": "slider",
-          "title": "Credits a Month on Your Paid Plan",
+          "title": "Credits a Month on Your Plan",
           "min": 500,
           "max": 200000,
           "step": 500,
           "default": 500,
           "suffix": "",
-          "command": { "app_command": 6, "args": ["credits"] },
-          "visibleWhen": { "arg": "paid", "equals": 1 }
+          "command": { "app_command": 6, "args": ["credits"] }
         },
         {
           "type": "richTextBlock",
           "blocks": [
             { "type": "bullet", "text": "Free plan: 500 credits a month and 5 calls a minute. A call costs a credit, plus one for each 2.5 KB it returns, so Pixlpal refreshes prices every few hours and keeps the month inside 500." },
-            { "type": "bullet", "text": "Paid plans: CoinCap tells Pixlpal the plan's calls a minute with every answer. Set your plan's credits a month here, and Pixlpal refreshes faster to match: about every minute or two on large plans." },
+            { "type": "bullet", "text": "Paid plans: set your plan's credits a month here, and Pixlpal refreshes faster to match: about every minute or two on large plans. Leave it at 500 on the free plan. If CoinCap says the credits are used up, Pixlpal goes back to the free plan's pace until you change this or the key." },
             { "type": "paragraph", "spans": [ { "text": "Keys and plans: " }, { "text": "pro.coincap.io", "link": "https://pro.coincap.io" } ] }
           ]
         }

@@ -93,9 +93,11 @@ static void pfx_Worker(void* parameter){
         if (published->callsDay != now / 86400){ published->callsDay = now / 86400; published->callsToday = 0; }
         if (http.code > 0) published->callsToday++;
         lastFetch = now;
+        // The key or the pairs changed while this ran (the phone sends them in either order): the answer is for the
+        // old settings, so it is dropped and leaves the schedule alone, which the change has already set to "now".
         const bool same = gen == generation;
         // The snapshot is also the plan check: only paid plans have it.
-        if (args.job == JOB_SNAPSHOT && (result == PFX_OK || result == PFX_PLAN)){
+        if (same && args.job == JOB_SNAPSHOT && (result == PFX_OK || result == PFX_PLAN)){
             published->planKnown = 1;
             published->realtime = result == PFX_OK;
             published->planChecked = now;
@@ -111,7 +113,7 @@ static void pfx_Worker(void* parameter){
             published->lastError = PFX_OK;
             published->errorText[0] = '\0';
             fails = 0;
-        } else if (result != PFX_OK && !(args.job == JOB_SNAPSHOT && result == PFX_PLAN)){
+        } else if (same && result != PFX_OK && !(args.job == JOB_SNAPSHOT && result == PFX_PLAN)){
             published->lastError = result;
             snprintf(published->errorText, sizeof(published->errorText), "%s", text);
             if (result == PFX_BAD && args.job == JOB_DAILY && same) published->quotes[args.pair].error = 1;
@@ -132,10 +134,13 @@ static void pfx_Worker(void* parameter){
                 break;
             }
         }
+        if (!same && result != PFX_RATE) wait = realtime ? 1 : PFX_BASIC_GAP;
         nextAllowed = now + wait;
-        if (args.job == JOB_SNAPSHOT) snapshotDue = now + (result == PFX_OK ? (open ? PFX_SNAPSHOT_OPEN : PFX_SNAPSHOT_CLOSED) : PFX_PLAN_EVERY);
-        else if (args.job == JOB_DAILY) dailyDue[args.pair] = now + (result == PFX_BAD ? 12UL * 3600 : result == PFX_OK ? (realtime ? 3 * PFX_DAILY_EVERY : PFX_DAILY_EVERY) : wait + 60);
-        else intradayDue = now + (open ? PFX_INTRADAY_EVERY : 10 * PFX_INTRADAY_EVERY);
+        if (same){
+            if (args.job == JOB_SNAPSHOT) snapshotDue = now + (result == PFX_OK ? (open ? PFX_SNAPSHOT_OPEN : PFX_SNAPSHOT_CLOSED) : PFX_PLAN_EVERY);
+            else if (args.job == JOB_DAILY) dailyDue[args.pair] = now + (result == PFX_BAD ? 12UL * 3600 : result == PFX_OK ? (realtime ? 3 * PFX_DAILY_EVERY : PFX_DAILY_EVERY) : wait + 60);
+            else intradayDue = now + (open ? PFX_INTRADAY_EVERY : 10 * PFX_INTRADAY_EVERY);
+        }
         version++;
         pfx_Unlock();
     }

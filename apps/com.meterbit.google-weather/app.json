@@ -1,7 +1,7 @@
 {
   "id": "com.meterbit.google-weather",
   "name": "Google Weather",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": "Meterbit Cyb",
   "api": "0.9",
   "appID": "3/2",

@@ -181,7 +181,8 @@ static void check(const Aup_Save_t& s, Aup_Shared_t& r){
     r.usAqi = c["us_aqi"].is<int>() ? c["us_aqi"].as<int>() : -1;
     r.euAqi = c["european_aqi"].is<int>() ? c["european_aqi"].as<int>() : -1;
     r.pm25 = c["pm2_5"].is<float>() ? c["pm2_5"].as<float>() : -1;
-    r.uvNow = c["uv_index"].is<float>() ? c["uv_index"].as<float>() : -1;
+    // UV in whole numbers, as the index is published: the number shown and its level word then always agree.
+    r.uvNow = c["uv_index"].is<float>() ? roundf(c["uv_index"].as<float>()) : -1;
     bool any = false;
     r.pollen[P_TREE] = worst(c["alder_pollen"], c["birch_pollen"], c["olive_pollen"], any);
     r.pollen[P_GRASS] = worst(c["grass_pollen"], JsonVariantConst(), JsonVariantConst(), any);
@@ -192,7 +193,7 @@ static void check(const Aup_Save_t& s, Aup_Shared_t& r){
     int h = 0;
     for (JsonVariantConst v : doc["hourly"]["uv_index"].as<JsonArrayConst>()){
         if (h >= 24) break;
-        const float u = v | -1.0f;
+        const float u = roundf(v | -1.0f);
         if (u > r.uvMax){ r.uvMax = u; r.uvMaxHour = h; }
         if (u >= 3.0f){ if (r.sunFrom < 0) r.sunFrom = h; r.sunTo = h + 1; }
         h++;
@@ -344,7 +345,7 @@ static void draw(const Aup_Save_t& s, const Aup_Shared_t& d){
         const Aup_Level_t p = pollen_Level(k, d.pollen[k]);
         const int y = top + 16 + k * 34;
         mtb_Kit_Text(px + 5, y, Terminal6x8, KIT_TEXT, KIND[k], C_COL);
-        mtb_Panel_Fill_Rect(px + 5, y + 11, px + 5 + (pw - 12) * (p.rank < 0 ? 0 : p.rank) / 4, y + 14, p.color);
+        if (p.rank > 0) mtb_Panel_Fill_Rect(px + 5, y + 11, px + 5 + (pw - 12) * p.rank / 4, y + 14, p.color);
         mtb_Kit_Text(px + 5, y + 18, Terminal4x6, p.color, p.word, C_COL);
     }
 }
