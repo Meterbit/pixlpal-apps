@@ -313,10 +313,11 @@ static void worker_Step(void){
             continue;
         }
 
-        // The circuit, from one lap of the last race held there.
+        // The circuit, from one lap of the last race held there. Also while a session runs: a race opened mid-session
+        // needs the race's length for its "LAP 23/57" (four requests, once).
         uint16_t circuit = 0;
         for (int i = 0; i < sched->count; i++) if (sched->s[i].meeting == weekend){ circuit = sched->s[i].circuitKey; break; }
-        if (circuit && circuit != trackCircuit && now >= due.track && !onTrack){
+        if (circuit && circuit != trackCircuit && now >= due.track){
             due.track = now + 1800;
             bool ok = false;
             Mts_Track_t t = {};
@@ -357,6 +358,13 @@ static void worker_Step(void){
                 N.data->track = t;
                 N.version++;
                 unlock();
+            } else if (t.laps && track->circuitKey != circuit){
+                t.n = 0;                     // no outline yet (tried again in 30 minutes), but the race's length
+                *track = t;
+                lock();
+                N.data->track = t;
+                N.version++;
+                unlock();
             }
             continue;
         }
@@ -375,6 +383,7 @@ static void worker_Step(void){
                     live->laps = (ls->type == MTS_RACE && track->circuitKey == ls->circuitKey) ? track->laps : 0;
                     due.position = due.interval = due.control = due.laps = due.stints = due.pits = due.weather = 0;
                 }
+                if (!live->laps && ls->type == MTS_RACE && track->circuitKey == ls->circuitKey) live->laps = track->laps;    // the circuit came later
                 bool got = false, failed = false;
                 const unsigned long k = (unsigned long)ls->key;
                 // "&date>2026-11-08T18:00:00.123": rows after what was read. With no mark, @p backSeconds back from now

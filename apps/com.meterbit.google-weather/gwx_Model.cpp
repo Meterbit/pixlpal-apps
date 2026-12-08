@@ -55,7 +55,7 @@ void gwx_Cardinal(char* dest, size_t size, const char* cardinal){
     // "NORTH_NORTHWEST" -> "NNW": the first letter of each part, "NORTHWEST" counting as two.
     size_t used = 0;
     const char* p = cardinal ? cardinal : "";
-    while (*p && used + 2 < size){
+    while (*p && used + 1 < size){
         if (strncmp(p, "NORTH", 5) == 0){ dest[used++] = 'N'; p += 5; }
         else if (strncmp(p, "SOUTH", 5) == 0){ dest[used++] = 'S'; p += 5; }
         else if (strncmp(p, "EAST", 4) == 0){ dest[used++] = 'E'; p += 4; }

@@ -47,7 +47,6 @@ static const Eia_Price_t EIA_PRICES[] = {
     {"JET",      "Jet fuel, US Gulf Coast",         "petroleum/pri/spt",   "EER_EPJK_PF4_RGC_DPG",       OIL_UNIT_USD_GAL},
     {"PROPANE",  "Propane, Mont Belvieu TX",        "petroleum/pri/spt",   "EER_EPLLPA_PF4_Y44MB_DPG",   OIL_UNIT_USD_GAL},
 };
-static const char* const EIA_PRICE_ROUTES[] = {"petroleum/pri/spt", "natural-gas/pri/fut"};
 
 // Monthly crude oil production (incl. lease condensate), thousand barrels a day, from the international data set.
 static const struct { const char* code; const char* name; const char* region; } EIA_SUPPLY[] = {
@@ -170,38 +169,30 @@ private:
         s.kind = kind;
     }
 
-    // One request per API route, for all of that route's series.
+    // One request per series. EIA sends every facet column with each value (some 330 bytes a row), so all of a
+    // route's series together, over the first download's 200 days, would be several times what Pixlpal takes in
+    // one answer (64 KB); one series is about 45 KB.
     Oil_Fetch_Result_t fetch_Prices(Oil_Data_t& data, const char* apiKey, uint32_t nowUnix, int32_t today){
         char* url = (char*)heap_caps_malloc(EIA_URL_LEN, MALLOC_CAP_SPIRAM);
         if (url == nullptr) return {OIL_ERR_NETWORK, -1, 0};
         Oil_Fetch_Result_t outcome = {OIL_OK, 200, 0};
-        for (const char* route : EIA_PRICE_ROUTES){
-            int32_t start = today;
-            int used = snprintf(url, EIA_URL_LEN, "%s%s/data/?api_key=%s&frequency=daily" EIA_VALUE, EIA_API, route, apiKey);
-            for (const Eia_Price_t& price : EIA_PRICES){
-                if (strcmp(price.route, route) != 0) continue;
-                const int index = oil_Find_Series(data, price.code);
-                if (index < 0) continue;
-                const int32_t from = eia_Start_Day(data.series[index], today, OIL_COLD_HISTORY_DAYS, OIL_OVERLAP_DAYS);
-                if (from < start) start = from;
-                used = eia_Append(url, used, "&" EIA_ARR("facets%%5Bseries%%5D") "%s", price.series);
-            }
+        for (const Eia_Price_t& price : EIA_PRICES){
+            const int index = oil_Find_Series(data, price.code);
+            if (index < 0) continue;
             char startText[12];
-            oil_Format_Iso_Date(startText, sizeof(startText), start, false);
-            used = eia_Append(url, used, "&start=%s" EIA_SORT_ASC "&length=5000", startText);
+            oil_Format_Iso_Date(startText, sizeof(startText), eia_Start_Day(data.series[index], today, OIL_COLD_HISTORY_DAYS, OIL_OVERLAP_DAYS), false);
+            const int used = snprintf(url, EIA_URL_LEN, "%s%s/data/?api_key=%s&frequency=daily" EIA_VALUE "&" EIA_ARR("facets%%5Bseries%%5D")
+                                      "%s&start=%s" EIA_SORT_ASC "&length=5000", EIA_API, price.route, apiKey, price.series, startText);
             if (used >= EIA_URL_LEN){ outcome = {OIL_ERR_PARSE, 0, 0}; break; }
 
             Eia_Rows_t rows = {};
             rows.data = &data;
             rows.idField = "series";
             rows.kind = OIL_KIND_PRICE;
-            outcome = oil_Http_Get(url, route, eia_Data_Body, &rows);
+            outcome = oil_Http_Get(url, price.code, eia_Data_Body, &rows);
             if (outcome.result != OIL_OK) break;
-            ESP_LOGI(TAG, "%s: %d values since %s", route, rows.stored, startText);
-            for (const Eia_Price_t& price : EIA_PRICES){
-                const int index = oil_Find_Series(data, price.code);
-                if (index >= 0 && strcmp(price.route, route) == 0) data.series[index].fetched = nowUnix;
-            }
+            ESP_LOGI(TAG, "%s: %d values since %s", price.code, rows.stored, startText);
+            data.series[index].fetched = nowUnix;
         }
         heap_caps_free(url);
         return outcome;

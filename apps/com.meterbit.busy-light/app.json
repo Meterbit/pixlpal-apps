@@ -1,7 +1,7 @@
 {
   "id": "com.meterbit.busy-light",
   "name": "Busy Light",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Meterbit Cyb",
   "api": "0.6",
   "appID": "2/2",
@@ -12,11 +12,13 @@
   "net": [
     "www.googleapis.com",
     "oauth2.googleapis.com",
+    "tasks.googleapis.com",
     "graph.microsoft.com",
     "login.microsoftonline.com",
     "ntfy.sh",
     "api.telegram.org",
-    "api.callmebot.com"
+    "api.callmebot.com",
+    "pixlpal-accounts.meterbit.workers.dev"
   ],
   "ownerNet": true,
   "migrateNvs": [

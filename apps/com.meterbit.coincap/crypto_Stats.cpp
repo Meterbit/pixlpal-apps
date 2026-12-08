@@ -24,6 +24,9 @@ static const char TAG[] = "CRYPTO_STATS";
 // Credits are earned at a steady rate and banked up to a limit, so any 30 days spend at most 45 + 30 x 15 = 495,
 // whichever day CoinCap's month starts on. The ledger below rounds the cost of every call up.
 // Every answer's x-ratelimit-limit header gives the plan's calls a minute: 5 on the free plan, more on paid ones.
+// Pixlpal's App API passes no response headers, though, and CoinCap's bodies do not name the plan, so the plan
+// usually comes from the user: credits a month set above the free 500 mean a paid plan, until CoinCap refuses for
+// lack of credits (429 or 402), which puts the app back on the free plan's pace until the setting or key changes.
 // CoinCap publishes no credit counts per paid tier, so on a paid plan the user sets the month's credits, and every
 // figure below scales with them (cc_Scale()).
 #define CC_FREE_CREDITS         500
@@ -134,12 +137,16 @@ static char statusMessage[80] = "";
 // What CoinCap's answers say about the key.
 static volatile uint16_t ccCallsPerMinute = 0;      // From x-ratelimit-limit; 0 until an answer has it.
 static volatile bool ccKeyRejected = false, ccKeyAccepted = false;
+static volatile bool ccPaidRefused = false;         // Out of credits while paid by the setting alone: paced as free.
 static volatile uint32_t ccLastAnswerUnix = 0;
 static volatile bool cycleChanged = false;
 static volatile int8_t pendingCycle = -1;
 static volatile int16_t pendingInterval = 0;
 
-static bool cc_Paid(void){ return ccCallsPerMinute > CC_FREE_CALLS_PER_MIN; }
+static bool cc_Paid(void){
+    if (ccCallsPerMinute != 0) return ccCallsPerMinute > CC_FREE_CALLS_PER_MIN;
+    return currentCryptoCurrency.monthlyCredits > CC_FREE_CREDITS && !ccPaidRefused;
+}
 
 // The month's credits the app spends to: the free plan's, or what the user set for a paid plan.
 static uint32_t cc_Monthly_Credits(void){
@@ -354,6 +361,7 @@ static bool cc_Check_Response(int code, size_t bodyBytes, uint32_t upSec){
         snprintf(statusMessage, sizeof(statusMessage), "CoinCap rejected the API key. Get a free key at pro.coincap.io");
     } else if (code == HTTP_CODE_TOO_MANY_REQUESTS || code == 402){
         requestsBlockedUntil = upSec + CC_BACKOFF_LIMIT_SEC;
+        if (ccCallsPerMinute == 0 && cc_Paid()) ccPaidRefused = true;     // The credits set are more than the plan has.
         snprintf(statusMessage, sizeof(statusMessage), "CoinCap credit limit reached. Showing the last data received.");
     } else if (code > 0 || code == CC_BAD_BODY){
         requestsBlockedUntil = upSec + CC_BACKOFF_ERROR_SEC;
@@ -847,6 +855,7 @@ void cryptoStats_App_Task(void* dApplication){
     pendingInterval = 0;
     ccKeyRejected = false;
     ccKeyAccepted = false;
+    ccPaidRefused = false;
     requestsBlockedUntil = 0;
     missingQuoteFetchSec = 0;
     networkFails = 0;
@@ -1180,6 +1189,7 @@ void setCrytoAPI_key(JsonDocument& dCommand){
     memset(&s, 0, sizeof(s));
     ccKeyRejected = false;
     ccCallsPerMinute = 0;
+    ccPaidRefused = false;
     requestsBlockedUntil = 0;
     statusMessage[0] = '\0';
 }
@@ -1193,6 +1203,7 @@ static void cc_Ble_Credits(JsonDocument& dCommand){
     s.monthlyCredits = (uint32_t)credits;
     mtb_Write_Nvs_Struct(CC_NVS_KEY, &s, sizeof(s));
     currentCryptoCurrency.monthlyCredits = s.monthlyCredits;
+    ccPaidRefused = false;
     memset(&s, 0, sizeof(s));
 }
 
@@ -1243,13 +1254,14 @@ static void cc_Mobile_Ui_Values(JsonObject values){
         values["shownState"] = coin->changePct > 0 ? "ok" : coin->changePct < 0 ? "error" : "info";
     }
     const uint16_t perMinute = ccCallsPerMinute;
-    const bool paid = perMinute > CC_FREE_CALLS_PER_MIN;
+    const bool paid = cc_Paid();
     char plan[64];
-    if (perMinute == 0) snprintf(plan, sizeof(plan), "Checking");
-    else if (paid) snprintf(plan, sizeof(plan), "Paid: %u calls a minute", (unsigned)perMinute);
+    if (paid && perMinute != 0) snprintf(plan, sizeof(plan), "Paid: %u calls a minute", (unsigned)perMinute);
+    else if (paid) snprintf(plan, sizeof(plan), "Paid: %u credits a month, as set", (unsigned)s->monthlyCredits);
+    else if (ccPaidRefused) snprintf(plan, sizeof(plan), "Out of credits: paced as the free plan");
     else snprintf(plan, sizeof(plan), "Free: 500 credits a month");
     values["plan"] = plan;
-    values["planState"] = perMinute == 0 ? "off" : paid ? "ok" : "info";
+    values["planState"] = ccPaidRefused ? "error" : paid ? "ok" : "info";
     values["paid"] = paid ? 1 : 0;
     const uint32_t monthly = paid && s->monthlyCredits > CC_FREE_CREDITS ? s->monthlyCredits : CC_FREE_CREDITS;
     values["budget"] = monthly;

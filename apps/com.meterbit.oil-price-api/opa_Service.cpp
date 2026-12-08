@@ -139,10 +139,12 @@ static bool opa_Feature_Open(uint8_t feed, uint32_t now){
 }
 
 // Whether an extra feed is in use at all: needs a key; history is also tried on the Free plan, the rest on paid plans.
+// Pixlpal's App API passes no response headers, so the X-RateLimit-* quota (and with it the plan) is usually never
+// seen: then each paid feed is simply asked for, and a plan without it answers 403, which locks it for a week.
 static bool opa_Feed_Wanted(uint8_t feed, uint32_t now){
     if (feed == OPA_FEED_QUOTES) return true;
     if (!opa_Have_Key() || !opa_Feature_Open(feed, now)) return false;
-    return feed == OPA_FEED_HISTORY || opa_Plan_Is_Paid(published->account);
+    return feed == OPA_FEED_HISTORY || opa_Plan_Is_Paid(published->account) || published->account.seen == 0;
 }
 
 static uint32_t opa_Feed_Refresh(uint8_t feed){

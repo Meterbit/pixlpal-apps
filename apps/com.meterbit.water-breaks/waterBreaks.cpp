@@ -192,7 +192,7 @@ static void glass(int x, int y, int w, int h, float f, uint32_t ms){
     const int water = (int)((h - 4) * f);
     for (int k = 0; k < water; k++){
         const int yy = y + h - 3 - k;
-        const int in = 2 + inset * (h - (yy - y)) / h;
+        const int in = 2 + (inset * (yy - y) + (h - 1) / 2) / (h - 1);    // one pixel inside the wall, rounded as it is drawn
         int top = 0;
         if (k == water - 1) top = ((ms / 120 + yy) % 6 < 3) ? 1 : 0;
         mtb_Panel_Fill_Rect(x + in, yy - top, x + w - 1 - in, yy, k > water - 3 ? MTB_KIT_RGB(120, 200, 255) : C_WATER);

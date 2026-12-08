@@ -23,12 +23,17 @@ static void text_Fit(int16_t x, int16_t y, const uint8_t* font, uint16_t color, 
     mtb_Kit_Text(x, y, font, color, b, BLACK);
 }
 
-static void header(const Ngx_View_t& v, const char* title){
-    char a[48];
+// Returns the x after the title and the x where the status begins.
+static void header(const Ngx_View_t& v, const char* title, int16_t* titleEnd = nullptr, int16_t* statusX = nullptr){
+    char a[96], b[96];
     ascii_Upper(a, sizeof(a), v.status);
     const int16_t rw = mtb_Kit_Text_Width(Terminal4x6, a);
-    mtb_Kit_Text_Right(253, 12, Terminal4x6, v.open ? K_UP : KIT_LABEL, a, BLACK);
-    text_Fit(3, 12, Terminal4x6, KIT_GOLD, title, 246 - rw);
+    const int16_t sx = mtb_Kit_Text_Right(253, 12, Terminal4x6, v.open ? K_UP : KIT_LABEL, a, BLACK);
+    ascii_Upper(a, sizeof(a), title);
+    mtb_Kit_Fit(b, sizeof(b), Terminal4x6, a, 246 - rw);
+    const int16_t te = mtb_Kit_Text(3, 12, Terminal4x6, KIT_GOLD, b, BLACK);
+    if (titleEnd) *titleEnd = te;
+    if (statusX) *statusX = sx;
     mtb_Panel_Draw_HLine(19, 0, 255, KIT_LINE);
 }
 
@@ -50,7 +55,8 @@ static void footer(const Ngx_View_t& v){
 // The market's day -----------------------------------------------------------------------------------------------------
 static void overview(const Ngx_View_t& v){
     const Ngx_Market_t& m = v.board->market;
-    header(v, "NGX All-Share Index");
+    int16_t titleEnd, statusX;
+    header(v, "NGX All-Share Index", &titleEnd, &statusX);
     char t[96], a[24], b[24], c[24];
     if (!m.known){ mtb_Kit_Text_Centre(128, 50, Terminal8x12, KIT_LABEL, "Waiting for the market", BLACK); footer(v); return; }
     snprintf(t, sizeof(t), "%.2f", (double)m.asi);
@@ -70,7 +76,13 @@ static void overview(const Ngx_View_t& v){
     ngx_Percent(a, sizeof(a), m.asiChangePct);
     if (m.asiChange != 0) snprintf(t, sizeof(t), "%+.2f  (%s)", (double)m.asiChange, a); else snprintf(t, sizeof(t), "%s", a);
     mtb_Kit_Text_Centre(128, 58, Terminal8x12, sc, t, BLACK);
-    if (m.ytdPct != 0){ ngx_Percent(a, sizeof(a), m.ytdPct); snprintf(t, sizeof(t), "YEAR TO DATE %s", a); mtb_Kit_Text_Right(253, 22, Terminal4x6, sign_Color(m.ytdPct), t, BLACK); }
+    // The year's change goes in the header, between the title and the status: the index fills the rows below it.
+    if (m.ytdPct != 0){
+        ngx_Percent(a, sizeof(a), m.ytdPct);
+        snprintf(t, sizeof(t), "YEAR TO DATE %s", a);
+        if (titleEnd + 8 + mtb_Kit_Text_Width(Terminal4x6, t) > statusX - 8) snprintf(t, sizeof(t), "YTD %s", a);
+        if (titleEnd + 8 + mtb_Kit_Text_Width(Terminal4x6, t) <= statusX - 8) mtb_Kit_Text(titleEnd + 8, 12, Terminal4x6, sign_Color(m.ytdPct), t, BLACK);
+    }
 
     // Breadth.
     const int total = m.advancers + m.decliners + m.unchanged;
@@ -149,13 +161,18 @@ static void movers(const Ngx_View_t& v){
         for (int i = 0; i < count; i++){
             const Ngx_Stock_t& s = v.board->stocks[list[i]];
             const int16_t y = (int16_t)(31 + i * 12);
-            char sym[16], pct[16], price[20];
+            char sym[16], fit[16], pct[16], price[20];
             ascii_Upper(sym, sizeof(sym), s.symbol);
-            mtb_Kit_Text(x0, y, Terminal6x8, KIT_TEXT, sym, BLACK);
             ngx_Percent(pct, sizeof(pct), s.changePct);
             mtb_Kit_Text_Right(x0 + 120, y, Terminal6x8, side ? K_DOWN : K_UP, pct, BLACK);
             ngx_Naira(price, sizeof(price), s.price, true);
-            mtb_Kit_Text_Right(x0 + 76, y + 1, Terminal4x6, KIT_LABEL, price, BLACK);
+            const int16_t room = mtb_Kit_Text_Right(x0 + 76, y + 1, Terminal4x6, KIT_LABEL, price, BLACK) - x0 - 4;
+            // A long symbol (FIRSTHOLDCO) takes the small font, and is cut if even that is too wide.
+            if (mtb_Kit_Text_Width(Terminal6x8, sym) <= room) mtb_Kit_Text(x0, y, Terminal6x8, KIT_TEXT, sym, BLACK);
+            else {
+                mtb_Kit_Fit(fit, sizeof(fit), Terminal4x6, sym, room);
+                mtb_Kit_Text(x0, y + 1, Terminal4x6, KIT_TEXT, fit, BLACK);
+            }
         }
         if (!count) mtb_Kit_Text(x0, 34, Terminal4x6, KIT_DIM, "NONE TODAY", BLACK);
     }
