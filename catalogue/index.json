@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "sequence": 26,
-  "generated": "2026-12-07T09:41:29Z",
+  "sequence": 27,
+  "generated": "2026-12-08T19:29:35Z",
   "baseUrl": "https://raw.githubusercontent.com/Meterbit/pixlpal-apps/main/catalogue/",
   "categories": {
     "clocks": "Clocks & Timers",
@@ -47,7 +47,7 @@
     {
       "id": "com.meterbit.air-uv-pollen",
       "name": "Air, UV & Pollen",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Meterbit Cyb",
       "about": "Today's outdoor conditions where you live: the air quality index, the UV index with the hours to wear sunscreen, and grass, tree and weed pollen (in Europe). Free Open-Meteo data, no key needed.",
       "category": "health",
@@ -57,9 +57,9 @@
         "air-quality-api.open-meteo.com",
         "geocoding-api.open-meteo.com"
       ],
-      "size": 116857,
-      "sha256": "8d8117b76efd915e1ad25783f7fda6f60a51256b6f7eae13fb909fe03b6279f9",
-      "package": "packages/com.meterbit.air-uv-pollen/1.0.0.pxa",
+      "size": 117208,
+      "sha256": "a19a8194642c385bebc9f95014b8584cab7c2d09ebaaf09cfb244752727830c2",
+      "package": "packages/com.meterbit.air-uv-pollen/1.0.1.pxa",
       "icon": "icons/com.meterbit.air-uv-pollen.png",
       "source": "apps/com.meterbit.air-uv-pollen"
     },
@@ -200,7 +200,7 @@
     {
       "id": "com.meterbit.business-counters",
       "name": "Business Counters",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "Meterbit Cyb",
       "about": "Your numbers on the desk: YouTube subscribers, GitHub stars, and sales from Stripe, Paystack or Shopify.",
       "category": "productivity",
@@ -213,9 +213,9 @@
         "api.paystack.co",
         "*.myshopify.com"
       ],
-      "size": 224467,
-      "sha256": "88e89b65a357f92222f81c9acafc9fc1cce7b3ddfcd3fe7bff58ef8950021878",
-      "package": "packages/com.meterbit.business-counters/1.1.0.pxa",
+      "size": 224374,
+      "sha256": "984338ca722264cc5867c9dd955dabc48c3f0fd687dd5b4c7b64b49db744c2e2",
+      "package": "packages/com.meterbit.business-counters/1.1.1.pxa",
       "icon": "icons/com.meterbit.business-counters.png",
       "source": "apps/com.meterbit.business-counters",
       "ownerNet": true
@@ -223,7 +223,7 @@
     {
       "id": "com.meterbit.busy-light",
       "name": "Busy Light",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Meterbit Cyb",
       "about": "A sign for your door: busy, free or in a meeting, by hand or from your Google or Outlook calendar and your Teams status.",
       "category": "productivity",
@@ -232,15 +232,17 @@
       "net": [
         "www.googleapis.com",
         "oauth2.googleapis.com",
+        "tasks.googleapis.com",
         "graph.microsoft.com",
         "login.microsoftonline.com",
         "ntfy.sh",
         "api.telegram.org",
-        "api.callmebot.com"
+        "api.callmebot.com",
+        "pixlpal-accounts.meterbit.workers.dev"
       ],
-      "size": 229299,
-      "sha256": "33dd9b6d6275234f2fa9be7a9d3190590c1423e5aba69b041f3bf457c7a87bdb",
-      "package": "packages/com.meterbit.busy-light/1.0.0.pxa",
+      "size": 229400,
+      "sha256": "d8b981eaff31595f95075bbd6963983510bcbb86cddd0e56d60f1c60440fbec7",
+      "package": "packages/com.meterbit.busy-light/1.0.1.pxa",
       "icon": "icons/com.meterbit.busy-light.png",
       "source": "apps/com.meterbit.busy-light",
       "ownerNet": true
@@ -269,7 +271,7 @@
     {
       "id": "com.meterbit.catholic-daily",
       "name": "Catholic Daily",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "Meterbit Cyb",
       "about": "Today's liturgical day from the General Roman Calendar in its colour, the Angelus (Regina Caeli in Eastertide), the Hour of Mercy, the Rosary's mysteries of the day and a Douay-Rheims verse.",
       "category": "faith",
@@ -279,9 +281,9 @@
         "http://calapi.inadiutorium.cz",
         "bible-api.com"
       ],
-      "size": 125678,
-      "sha256": "79e9826984a414e41e16be92dce5afccbb6e3f5acc20d17340c02cc538c442a3",
-      "package": "packages/com.meterbit.catholic-daily/1.1.0.pxa",
+      "size": 125585,
+      "sha256": "39a1ce172b5ccfa594da6dc6b4df3f2420ad65bb3fea2aa71c3cfea933ae4537",
+      "package": "packages/com.meterbit.catholic-daily/1.1.1.pxa",
       "icon": "icons/com.meterbit.catholic-daily.png",
       "source": "apps/com.meterbit.catholic-daily"
     },
@@ -343,7 +345,7 @@
     {
       "id": "com.meterbit.coincap",
       "name": "CoinCap Crypto",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "author": "Meterbit Cyb",
       "about": "Your crypto watchlist from CoinCap: prices, 24-hour change, a 7-day chart, market numbers, supply, the top gainers and crypto news, paced to your CoinCap plan's credits. Needs your CoinCap key.",
       "category": "markets",
@@ -353,9 +355,9 @@
         "rest.coincap.io",
         "raw.githubusercontent.com"
       ],
-      "size": 182769,
-      "sha256": "afc578279c09d09b19b12f48c1f17aed33a73c258dc33928ce366f81647bb775",
-      "package": "packages/com.meterbit.coincap/1.1.1.pxa",
+      "size": 183746,
+      "sha256": "7c995e63e59c41ead1c140586edc5ff7eeec19179f24730ad7b6ac994202639b",
+      "package": "packages/com.meterbit.coincap/1.1.2.pxa",
       "icon": "icons/com.meterbit.coincap.png",
       "source": "apps/com.meterbit.coincap"
     },
@@ -380,7 +382,7 @@
     {
       "id": "com.meterbit.commute",
       "name": "Commute",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "Meterbit Cyb",
       "about": "How long the drive or the ride to work takes now, from TomTom, Google or transit timetables, with when to leave.",
       "category": "travel",
@@ -392,9 +394,9 @@
         "maps.googleapis.com",
         "transit.land"
       ],
-      "size": 202437,
-      "sha256": "6e979a4b86098ae64653f8330f54d8b6d577cbf2dd95446da9be5ed39a7a20e7",
-      "package": "packages/com.meterbit.commute/1.1.0.pxa",
+      "size": 202344,
+      "sha256": "a568781f46310e119df25bc8d1b374bb87485e5cb318b8b68370668654a629a9",
+      "package": "packages/com.meterbit.commute/1.1.1.pxa",
       "icon": "icons/com.meterbit.commute.png",
       "source": "apps/com.meterbit.commute"
     },
@@ -438,7 +440,7 @@
     {
       "id": "com.meterbit.daily-bible",
       "name": "Daily Bible",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "Meterbit Cyb",
       "about": "A Bible verse every day, a reading plan with a streak, the church year from Advent to Pentecost, and reminders for your devotions and Sunday service.",
       "category": "faith",
@@ -447,9 +449,9 @@
       "net": [
         "bible-api.com"
       ],
-      "size": 122726,
-      "sha256": "0e10cd3129b36b6d80aaf8a3656efaecf46256c578cd7802a700e7f975ebe94b",
-      "package": "packages/com.meterbit.daily-bible/1.1.0.pxa",
+      "size": 122633,
+      "sha256": "8d2d471adff8f02db56daa12604aefe26bd7e7abd243886a1862ac04f1307940",
+      "package": "packages/com.meterbit.daily-bible/1.1.1.pxa",
       "icon": "icons/com.meterbit.daily-bible.png",
       "source": "apps/com.meterbit.daily-bible"
     },
@@ -493,7 +495,7 @@
     {
       "id": "com.meterbit.finnhub",
       "name": "Finnhub Stocks",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "author": "Meterbit Cyb",
       "about": "A stock market terminal for your watchlist: live prices, the session chart, returns, fundamentals, the 52-week range, analysts, earnings and news, from Finnhub. Needs your free Finnhub key.",
       "category": "markets",
@@ -503,9 +505,9 @@
         "finnhub.io",
         "raw.githubusercontent.com"
       ],
-      "size": 196682,
-      "sha256": "8b467b813aaae172b2228c62b289af61e265386a8cf23eebd29b95733ae27b85",
-      "package": "packages/com.meterbit.finnhub/1.1.1.pxa",
+      "size": 196838,
+      "sha256": "1c722ae5dc7164a93fd4444ef6ab7a33f1bc2927eaa34b07899ab18bc35b0a4f",
+      "package": "packages/com.meterbit.finnhub/1.1.2.pxa",
       "icon": "icons/com.meterbit.finnhub.png",
       "source": "apps/com.meterbit.finnhub"
     },
@@ -587,7 +589,7 @@
     {
       "id": "com.meterbit.fx-markets",
       "name": "FX Markets",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "Meterbit Cyb",
       "about": "Live currency pairs and their day's moves, from Massive (formerly Polygon.io). Needs your Massive key.",
       "category": "markets",
@@ -596,9 +598,9 @@
       "net": [
         "api.massive.com"
       ],
-      "size": 116108,
-      "sha256": "6333ced71f87448f6207491baadcd7d12e8473795f495eff8cf8c90dcdbd1cce",
-      "package": "packages/com.meterbit.fx-markets/1.1.0.pxa",
+      "size": 116143,
+      "sha256": "b77035a8833d0baf57034ff89bd29259d90d3ee16824e361b999847685521e75",
+      "package": "packages/com.meterbit.fx-markets/1.1.1.pxa",
       "icon": "icons/com.meterbit.fx-markets.png",
       "source": "apps/com.meterbit.fx-markets"
     },
@@ -665,7 +667,7 @@
     {
       "id": "com.meterbit.google-weather",
       "name": "Google Weather",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": "Meterbit Cyb",
       "about": "The weather from Google: now, by the hour and the coming days, with alerts. Needs your Google Maps Platform key.",
       "category": "weather",
@@ -675,9 +677,9 @@
         "weather.googleapis.com",
         "maps.googleapis.com"
       ],
-      "size": 163966,
-      "sha256": "38b7a86e35422b8c2b50d7b990ecc226a4dc14aae07c0b1fdd48049ef9b1cfff",
-      "package": "packages/com.meterbit.google-weather/1.2.0.pxa",
+      "size": 163969,
+      "sha256": "b0721ba5acf800aa6fd241ce43f13b894f1b652f6482230fd25cc6ccddb40344",
+      "package": "packages/com.meterbit.google-weather/1.2.1.pxa",
       "icon": "icons/com.meterbit.google-weather.png",
       "source": "apps/com.meterbit.google-weather"
     },
@@ -771,7 +773,7 @@
     {
       "id": "com.meterbit.kobo-terminal",
       "name": "Kobo Terminal",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "Meterbit Cyb",
       "about": "Nigerian stocks and their news from Kobo Terminal, with the market's movers. Needs your Kobo Terminal key.",
       "category": "markets",
@@ -780,9 +782,9 @@
       "net": [
         "koboterminal.com"
       ],
-      "size": 150613,
-      "sha256": "bf57dc578c69735c8144aa025e4970f491185231051c611aa69a0e6255ff4a7e",
-      "package": "packages/com.meterbit.kobo-terminal/1.1.0.pxa",
+      "size": 150709,
+      "sha256": "cbaea3d243962fdb11f530397108f5d307d3adb6dc2bd37096b5a6f97ded4460",
+      "package": "packages/com.meterbit.kobo-terminal/1.1.1.pxa",
       "icon": "icons/com.meterbit.kobo-terminal.png",
       "source": "apps/com.meterbit.kobo-terminal"
     },
@@ -823,7 +825,7 @@
     {
       "id": "com.meterbit.live-football",
       "name": "Live Football",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "Meterbit Cyb",
       "about": "Live scores with goal celebrations, today's matches, yesterday's results and your team's next kick-off, from API-Football. Needs your API-Football key.",
       "category": "sports",
@@ -833,9 +835,9 @@
         "v3.football.api-sports.io",
         "media.api-sports.io"
       ],
-      "size": 217328,
-      "sha256": "5274349d93a19cf0759a46e6fb9a17db6671f85475f72e3ca5d34664ceffbb8a",
-      "package": "packages/com.meterbit.live-football/1.1.0.pxa",
+      "size": 217235,
+      "sha256": "c2489956082ea208830f38b0349bfe90425b17f50756d691192cad8361b54950",
+      "package": "packages/com.meterbit.live-football/1.1.1.pxa",
       "icon": "icons/com.meterbit.live-football.png",
       "source": "apps/com.meterbit.live-football"
     },
@@ -877,7 +879,7 @@
     {
       "id": "com.meterbit.motorsport",
       "name": "Motorsport Live",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "Meterbit Cyb",
       "about": "Formula 1 live: the race order, the gaps, the weekend's sessions and the standings, from OpenF1.",
       "category": "sports",
@@ -889,9 +891,9 @@
         "api.telegram.org",
         "api.callmebot.com"
       ],
-      "size": 208911,
-      "sha256": "7bb3789edb6e2d31a501627fda4c4255c550bfb041e9e3057410fb27b547262e",
-      "package": "packages/com.meterbit.motorsport/1.1.0.pxa",
+      "size": 208955,
+      "sha256": "609dd2297fcd538c863493775f87911e084165569d721438a2e86d0676fc8c00",
+      "package": "packages/com.meterbit.motorsport/1.1.1.pxa",
       "icon": "icons/com.meterbit.motorsport.png",
       "source": "apps/com.meterbit.motorsport",
       "ownerNet": true
@@ -986,7 +988,7 @@
     {
       "id": "com.meterbit.ngx-market",
       "name": "NGX Market",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "Meterbit Cyb",
       "about": "The Nigerian Exchange: the stocks you follow, the day's movers and charts. Needs your NGN Market key.",
       "category": "markets",
@@ -995,9 +997,9 @@
       "net": [
         "api.ngnmarket.com"
       ],
-      "size": 171455,
-      "sha256": "fc6ce4a70a26705687dc62bcc274aebf8a58d62dea09a882a589c861e0673ab2",
-      "package": "packages/com.meterbit.ngx-market/1.1.0.pxa",
+      "size": 171567,
+      "sha256": "633a44a778d7523cfaf53e2cad3d81d7209f0c4cbefc8f7e19dc860a39d1cd82",
+      "package": "packages/com.meterbit.ngx-market/1.1.1.pxa",
       "icon": "icons/com.meterbit.ngx-market.png",
       "source": "apps/com.meterbit.ngx-market"
     },
@@ -1020,7 +1022,7 @@
     {
       "id": "com.meterbit.oil-price",
       "name": "Oil Price",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "author": "Meterbit Cyb",
       "about": "Brent and WTI crude prices with their charts and the week's news, from the U.S. Energy Information Administration. Needs your free EIA key.",
       "category": "markets",
@@ -1029,16 +1031,16 @@
       "net": [
         "api.eia.gov"
       ],
-      "size": 143568,
-      "sha256": "bc768b4b1f530e6d06702e525cb937711acddce9a638228dbf3f37596a92c9d3",
-      "package": "packages/com.meterbit.oil-price/1.1.1.pxa",
+      "size": 143039,
+      "sha256": "eafbe3aea2ed126c2118804100ffc5cf797aad61acdafbc6cad86216facbdb0c",
+      "package": "packages/com.meterbit.oil-price/1.1.2.pxa",
       "icon": "icons/com.meterbit.oil-price.png",
       "source": "apps/com.meterbit.oil-price"
     },
     {
       "id": "com.meterbit.oil-price-api",
       "name": "Oil Price API",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "author": "Meterbit Cyb",
       "about": "Crude oil, gas and fuel prices as they move, with charts, from OilPriceAPI. Needs your OilPriceAPI key.",
       "category": "markets",
@@ -1047,9 +1049,9 @@
       "net": [
         "api.oilpriceapi.com"
       ],
-      "size": 203335,
-      "sha256": "b725036f7122c2f23d7848fda1bc69a541f9b1996ebc19a751e4bcaa4d276425",
-      "package": "packages/com.meterbit.oil-price-api/1.1.1.pxa",
+      "size": 203384,
+      "sha256": "152d528ca8e0e2b9ff6dceb17e6f0c203a02723506b66db16d4b68515d210f30",
+      "package": "packages/com.meterbit.oil-price-api/1.1.2.pxa",
       "icon": "icons/com.meterbit.oil-price-api.png",
       "source": "apps/com.meterbit.oil-price-api"
     },
@@ -1363,7 +1365,7 @@
     {
       "id": "com.meterbit.sky-tonight",
       "name": "Sky Tonight",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "Meterbit Cyb",
       "about": "Tonight's sky where you are: sunrise and sunset, the moon's phase, the space station passing over, and the chance of the northern lights.",
       "category": "weather",
@@ -1374,9 +1376,9 @@
         "geocoding-api.open-meteo.com",
         "services.swpc.noaa.gov"
       ],
-      "size": 140856,
-      "sha256": "70fd6d5b1ff8c8f15bcf3125bfb22b485973aa7c51a3458e6eba5e21f4c95849",
-      "package": "packages/com.meterbit.sky-tonight/1.1.0.pxa",
+      "size": 140888,
+      "sha256": "0da732d8c9cb4e9a57c0b9357cf082ba1db7686c4f9a6bd55d188f2e75c03665",
+      "package": "packages/com.meterbit.sky-tonight/1.1.1.pxa",
       "icon": "icons/com.meterbit.sky-tonight.png",
       "source": "apps/com.meterbit.sky-tonight"
     },
@@ -1399,7 +1401,7 @@
     {
       "id": "com.meterbit.solar-inverter",
       "name": "Solar Inverter",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "Meterbit Cyb",
       "about": "Your solar power flow, live: the panels, the house, the battery and the grid, with today's energy. From SolarEdge, Victron, Growatt, Solarman and Deye, Fronius, SunSpec inverters, Home Assistant, Solar Assistant or any MQTT broker.",
       "category": "home",
@@ -1414,8 +1416,8 @@
         "globalapi.solarmanpv.com"
       ],
       "size": 185607,
-      "sha256": "1ec80a0f06ff06196159ffb6a74624ce58ed231181bd8d9ec20ad8bd54a60b89",
-      "package": "packages/com.meterbit.solar-inverter/1.1.0.pxa",
+      "sha256": "fedcbffc78a0bc38dfdeb9488f1d61178d7554f4d2f2bfe4f1cbbab3340b6240",
+      "package": "packages/com.meterbit.solar-inverter/1.1.1.pxa",
       "icon": "icons/com.meterbit.solar-inverter.png",
       "source": "apps/com.meterbit.solar-inverter",
       "ownerNet": true
@@ -1639,32 +1641,32 @@
     {
       "id": "com.meterbit.water-breaks",
       "name": "Water & Breaks",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Meterbit Cyb",
       "about": "For your desk: glasses of water against a daily goal (click the knob for each), reminders to stand up and stretch, and 20-20-20 eye breaks for screen work, all within your working hours.",
       "category": "health",
       "appID": "100/31",
       "api": "0.6",
       "net": [],
-      "size": 93326,
-      "sha256": "1937d038712cdbae4aebe771f0e44e3502b8d5959036cb93a60226f056017e34",
-      "package": "packages/com.meterbit.water-breaks/1.0.0.pxa",
+      "size": 93335,
+      "sha256": "d2b51c47be95fc1bcea55ad22ae90ac4f73f0e62361fdefa4de7948157ba288b",
+      "package": "packages/com.meterbit.water-breaks/1.0.1.pxa",
       "icon": "icons/com.meterbit.water-breaks.png",
       "source": "apps/com.meterbit.water-breaks"
     },
     {
       "id": "com.meterbit.workout-focus",
       "name": "Workout & Focus",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Meterbit Cyb",
       "about": "Interval workouts (Tabata, HIIT, the 7-minute workout, EMOM, stretching and your own) with a big countdown, beeps and spoken cues, and focus sessions with rain, café or noise made on Pixlpal, a daily goal and streaks.",
       "category": "health",
       "appID": "14/1",
       "api": "0.12",
       "net": [],
-      "size": 136288,
-      "sha256": "f702f8665b97e8bee4ddf16baa872e2fdd4faec362cb89610e223bb6be1f9d06",
-      "package": "packages/com.meterbit.workout-focus/1.0.0.pxa",
+      "size": 136195,
+      "sha256": "c5a3f4b5d4e339f9b31c89980d97178a1ab32c43661294ee52b96d2f82dbf5e0",
+      "package": "packages/com.meterbit.workout-focus/1.0.1.pxa",
       "icon": "icons/com.meterbit.workout-focus.png",
       "source": "apps/com.meterbit.workout-focus"
     },
