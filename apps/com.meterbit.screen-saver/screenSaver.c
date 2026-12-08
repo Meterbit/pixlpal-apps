@@ -336,6 +336,9 @@ static void draw_Time_Overlay(void){
         s[0] = (char)('0' + h / 10); s[1] = (char)('0' + h % 10);
         s[3] = (char)('0' + t.minute / 10); s[4] = (char)('0' + t.minute % 10);
     }
+    // On a black box, so the time reads over every effect (bright rain and fireworks included).
+    const int w = pxl_text_width(PXL_FONT_NORMAL, s);
+    pxl_rect(W - w - 6, H - 12, w + 6, 12, PXL_RGB(0, 0, 0));
     pxl_text(W - 3, H - 10, PXL_FONT_NORMAL, PXL_RIGHT, PXL_RGB(200, 200, 200), PXL_CLEAR, s);
 }
 
