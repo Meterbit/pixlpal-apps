@@ -1,0 +1,13 @@
+{
+  "id": "com.meterbit.alarm-clock",
+  "name": "Alarm Clock",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.13",
+  "appID": "0/5",
+  "category": "clocks",
+  "screen": "full",
+  "kit": "compat",
+  "about": "A bedside alarm clock that stays open all night. Up to eight alarms, each with its own days, label, sound, volume and fade-up: chimes, bird song, a music box, ocean waves, rain or your favourite radio station, with the time spoken as you wake. Press to snooze, hold to stop; dim red digits at night.",
+  "ownerNet": true
+}

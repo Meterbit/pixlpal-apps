@@ -1,0 +1,16 @@
+{
+  "id": "com.meterbit.echo-lights",
+  "name": "Echo Lights",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.6",
+  "appID": "19/9",
+  "category": "kids",
+  "screen": "statusbar",
+  "kit": "compat",
+  "about": "For children of 4 to 12: watch the pads light up and sing, then repeat the pattern with the knob, one more light each round. Four levels that follow how your child does, colour or note names on the pads, and Free Play to make tunes. Trains memory, attention and listening.",
+  "dataGroup": "com.meterbit.kids",
+  "sharedNvs": [
+    "kidSettings"
+  ]
+}
