@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "sequence": 28,
-  "generated": "2026-12-09T06:25:55Z",
+  "sequence": 29,
+  "generated": "2026-12-09T16:17:47Z",
   "baseUrl": "https://raw.githubusercontent.com/Meterbit/pixlpal-apps/main/catalogue/",
   "categories": {
     "clocks": "Clocks & Timers",
@@ -80,6 +80,23 @@
       "package": "packages/com.meterbit.airport-weather/1.0.0.pxa",
       "icon": "icons/com.meterbit.airport-weather.png",
       "source": "apps/com.meterbit.airport-weather"
+    },
+    {
+      "id": "com.meterbit.alarm-clock",
+      "name": "Alarm Clock",
+      "version": "1.0.0",
+      "author": "Meterbit Cyb",
+      "about": "A bedside alarm clock that stays open all night. Up to eight alarms, each with its own days, label, sound, volume and fade-up: chimes, bird song, a music box, ocean waves, rain or your favourite radio station, with the time spoken as you wake. Press to snooze, hold to stop; dim red digits at night.",
+      "category": "clocks",
+      "appID": "0/5",
+      "api": "0.13",
+      "net": [],
+      "size": 131014,
+      "sha256": "96c530162093fe2185cfe696a94406c095c0058efa1aeb7b7aa07ec7e2677b0d",
+      "package": "packages/com.meterbit.alarm-clock/1.0.0.pxa",
+      "icon": "icons/com.meterbit.alarm-clock.png",
+      "source": "apps/com.meterbit.alarm-clock",
+      "ownerNet": true
     },
     {
       "id": "com.meterbit.baby-countdown",
@@ -454,6 +471,22 @@
       "package": "packages/com.meterbit.daily-bible/1.1.1.pxa",
       "icon": "icons/com.meterbit.daily-bible.png",
       "source": "apps/com.meterbit.daily-bible"
+    },
+    {
+      "id": "com.meterbit.echo-lights",
+      "name": "Echo Lights",
+      "version": "1.0.0",
+      "author": "Meterbit Cyb",
+      "about": "For children of 4 to 12: watch the pads light up and sing, then repeat the pattern with the knob, one more light each round. Four levels that follow how your child does, colour or note names on the pads, and Free Play to make tunes. Trains memory, attention and listening.",
+      "category": "kids",
+      "appID": "19/9",
+      "api": "0.6",
+      "net": [],
+      "size": 105054,
+      "sha256": "e2477deb08bd4f368a0619d7e523e9fd67e76ee05101a81e16ad08c095566517",
+      "package": "packages/com.meterbit.echo-lights/1.0.0.pxa",
+      "icon": "icons/com.meterbit.echo-lights.png",
+      "source": "apps/com.meterbit.echo-lights"
     },
     {
       "id": "com.meterbit.events-directory",
@@ -1133,6 +1166,22 @@
       "source": "apps/com.meterbit.openweather"
     },
     {
+      "id": "com.meterbit.phonics-pals",
+      "name": "Phonics Pals",
+      "version": "1.0.0",
+      "author": "Meterbit Cyb",
+      "about": "For children of 3 to 7: Pixlpal says a letter or a word, and your child finds it with the knob. Letter shapes, first sounds with pictures, three-letter spelling and sight words, in rounds of 8 that earn stars. The level follows how your child does. English, with a UK or US voice.",
+      "category": "kids",
+      "appID": "19/12",
+      "api": "0.6",
+      "net": [],
+      "size": 128762,
+      "sha256": "378b7beb9e55aaf5ea8b8184562f7bf5e05a3833d62a1ed5eeab7cf793194b75",
+      "package": "packages/com.meterbit.phonics-pals/1.0.0.pxa",
+      "icon": "icons/com.meterbit.phonics-pals.png",
+      "source": "apps/com.meterbit.phonics-pals"
+    },
+    {
       "id": "com.meterbit.pixel-arcade",
       "name": "Pixel Arcade",
       "version": "1.1.0",
@@ -1147,6 +1196,22 @@
       "package": "packages/com.meterbit.pixel-arcade/1.1.0.pxa",
       "icon": "icons/com.meterbit.pixel-arcade.png",
       "source": "apps/com.meterbit.pixel-arcade"
+    },
+    {
+      "id": "com.meterbit.pixel-pet",
+      "name": "Pixel Pet",
+      "version": "1.0.0",
+      "author": "Meterbit Cyb",
+      "about": "For children of 5 to 10: hatch a little pet and look after it. Feed it, play catch-the-stars, give it a bubble bath and tuck it into bed as it grows from baby to grown-up. It never gets ill or runs away, and stars from the other kids apps become treats. Each child has their own pet.",
+      "category": "kids",
+      "appID": "19/11",
+      "api": "0.6",
+      "net": [],
+      "size": 118525,
+      "sha256": "fa4e72ea17ab58f7c5cb970b5c7464a9cab6d40d7aa84b1b81ac3552dec2592b",
+      "package": "packages/com.meterbit.pixel-pet/1.0.0.pxa",
+      "icon": "icons/com.meterbit.pixel-pet.png",
+      "source": "apps/com.meterbit.pixel-pet"
     },
     {
       "id": "com.meterbit.pr-board",
@@ -1381,6 +1446,22 @@
       "package": "packages/com.meterbit.sky-tonight/1.1.1.pxa",
       "icon": "icons/com.meterbit.sky-tonight.png",
       "source": "apps/com.meterbit.sky-tonight"
+    },
+    {
+      "id": "com.meterbit.sleep-trainer",
+      "name": "Sleep Trainer",
+      "version": "1.0.0",
+      "author": "Meterbit Cyb",
+      "about": "An \"OK to wake\" clock for children of 2 to 7. A dim night scene, a sunrise when it's nearly time, then the sun, a music-box chime and a good morning with their name. A star for each morning they stay in bed, school-night and weekend times, a nap, and a lullaby and calm sounds at bedtime.",
+      "category": "kids",
+      "appID": "19/10",
+      "api": "0.12",
+      "net": [],
+      "size": 130142,
+      "sha256": "e91d765a03046912f3505db87bced2ff6e92ef3b0910a00d741adf6a7a954c42",
+      "package": "packages/com.meterbit.sleep-trainer/1.0.0.pxa",
+      "icon": "icons/com.meterbit.sleep-trainer.png",
+      "source": "apps/com.meterbit.sleep-trainer"
     },
     {
       "id": "com.meterbit.sleep-wind-down",
