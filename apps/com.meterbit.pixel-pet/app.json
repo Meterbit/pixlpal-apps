@@ -1,0 +1,16 @@
+{
+  "id": "com.meterbit.pixel-pet",
+  "name": "Pixel Pet",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.6",
+  "appID": "19/11",
+  "category": "kids",
+  "screen": "statusbar",
+  "kit": "compat",
+  "about": "For children of 5 to 10: hatch a little pet and look after it. Feed it, play catch-the-stars, give it a bubble bath and tuck it into bed as it grows from baby to grown-up. It never gets ill or runs away, and stars from the other kids apps become treats. Each child has their own pet.",
+  "dataGroup": "com.meterbit.kids",
+  "sharedNvs": [
+    "kidSettings"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "com.meterbit.phonics-pals",
+  "name": "Phonics Pals",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.6",
+  "appID": "19/12",
+  "category": "kids",
+  "screen": "statusbar",
+  "kit": "compat",
+  "about": "For children of 3 to 7: Pixlpal says a letter or a word, and your child finds it with the knob. Letter shapes, first sounds with pictures, three-letter spelling and sight words, in rounds of 8 that earn stars. The level follows how your child does. English, with a UK or US voice.",
+  "dataGroup": "com.meterbit.kids",
+  "sharedNvs": [
+    "kidSettings"
+  ]
+}

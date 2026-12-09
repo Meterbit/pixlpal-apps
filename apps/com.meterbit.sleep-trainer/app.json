@@ -1,0 +1,16 @@
+{
+  "id": "com.meterbit.sleep-trainer",
+  "name": "Sleep Trainer",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.12",
+  "appID": "19/10",
+  "category": "kids",
+  "screen": "full",
+  "kit": "compat",
+  "about": "An \"OK to wake\" clock for children of 2 to 7. A dim night scene, a sunrise when it's nearly time, then the sun, a music-box chime and a good morning with their name. A star for each morning they stay in bed, school-night and weekend times, a nap, and a lullaby and calm sounds at bedtime.",
+  "dataGroup": "com.meterbit.kids",
+  "sharedNvs": [
+    "kidSettings"
+  ]
+}
