@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "sequence": 29,
-  "generated": "2026-12-09T16:17:47Z",
+  "sequence": 30,
+  "generated": "2026-12-09T21:00:01Z",
   "baseUrl": "https://raw.githubusercontent.com/Meterbit/pixlpal-apps/main/catalogue/",
   "categories": {
     "clocks": "Clocks & Timers",
@@ -133,16 +133,16 @@
     {
       "id": "com.meterbit.big-clock",
       "name": "Big Clock",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "Meterbit Cyb",
-      "about": "The time in big digits, in a style you choose, with the date, seconds and your alarms. Or the clock alone, or the calendar alone, large enough to read across a room.",
+      "about": "The time in big digits, in a style you choose, with the date and seconds. Or the clock alone, or the calendar alone, large enough to read across a room.",
       "category": "clocks",
       "appID": "0/3",
       "api": "0.6",
       "net": [],
-      "size": 109971,
-      "sha256": "4ba25a27210855eb17ca8ebae5b53368fdd4d1a7220dc0faba80357163961424",
-      "package": "packages/com.meterbit.big-clock/1.1.0.pxa",
+      "size": 109958,
+      "sha256": "89477f36a8486d97b9ca062accc632ceb3b39a030e1b4e070cf55857905e9c8b",
+      "package": "packages/com.meterbit.big-clock/1.1.1.pxa",
       "icon": "icons/com.meterbit.big-clock.png",
       "source": "apps/com.meterbit.big-clock"
     },
