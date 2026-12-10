@@ -376,6 +376,11 @@ Any widget can have `visibleWhen`, such as `{"arg": "mode", "equals": 1}`, to sh
 page can also have `"toasts": [{"when": {"app_command": 2}, "text": "Reset"}]`, a short message when a command is
 sent.
 
+**An older phone app.** A phone app that doesn't know a widget type skips it, and shows a card at the top of your page
+asking its owner to update the phone app. A new *field* on a widget it knows is skipped without the card, so a page
+that uses one says which UI format it needs with `"uiFormat"` in its manifest: 3 for a `searchPicker`'s `customEntry`.
+Leave it out for the widgets above.
+
 [apps/com.meterbit.pixel-arcade/include/arc_Mobile_Ui.h](../apps/com.meterbit.pixel-arcade/include/arc_Mobile_Ui.h) has a full page:
 status panels, a game choice and a game pad.
 
