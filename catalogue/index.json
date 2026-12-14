@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "sequence": 30,
-  "generated": "2026-12-09T21:00:01Z",
+  "sequence": 31,
+  "generated": "2026-12-14T18:30:57Z",
   "baseUrl": "https://raw.githubusercontent.com/Meterbit/pixlpal-apps/main/catalogue/",
   "categories": {
     "clocks": "Clocks & Timers",
@@ -99,6 +99,22 @@
       "ownerNet": true
     },
     {
+      "id": "com.meterbit.animal-quiz",
+      "name": "Animal Quiz",
+      "version": "1.0.0",
+      "author": "Meterbit Cyb",
+      "about": "For children of 3 to 8: 22 animals in bright pixel art. Find the animal Pixlpal names, guess who says Moo, read its name and match it to where it lives, choosing from three with the knob. Rounds of 8 earn stars, and the level follows your child. Teaches animal names, noises, homes and early reading.",
+      "category": "kids",
+      "appID": "19/18",
+      "api": "0.6",
+      "net": [],
+      "size": 122055,
+      "sha256": "c3a28487635b234328a6c24a446eedd998062810e67da0f7a7d1d975f35ead83",
+      "package": "packages/com.meterbit.animal-quiz/1.0.0.pxa",
+      "icon": "icons/com.meterbit.animal-quiz.png",
+      "source": "apps/com.meterbit.animal-quiz"
+    },
+    {
       "id": "com.meterbit.baby-countdown",
       "name": "Baby Countdown",
       "version": "1.0.0",
@@ -194,6 +210,22 @@
       "package": "packages/com.meterbit.breathe/1.0.0.pxa",
       "icon": "icons/com.meterbit.breathe.png",
       "source": "apps/com.meterbit.breathe"
+    },
+    {
+      "id": "com.meterbit.brush-buddy",
+      "name": "Brush Buddy",
+      "version": "1.0.0",
+      "author": "Meterbit Cyb",
+      "about": "For children of 3 to 10: a two-minute tooth-brushing timer. Buddy shows which part of the mouth to brush, with a chime and a spoken cue at each of the four changes, a happy tune meanwhile, and a star at the end. A week chart of mornings and evenings brushed builds a good habit.",
+      "category": "kids",
+      "appID": "19/13",
+      "api": "0.6",
+      "net": [],
+      "size": 106732,
+      "sha256": "086df197d4666f5fdc71483bc8290e1cd896018bfb9108a903103d2a0e136a09",
+      "package": "packages/com.meterbit.brush-buddy/1.0.0.pxa",
+      "icon": "icons/com.meterbit.brush-buddy.png",
+      "source": "apps/com.meterbit.brush-buddy"
     },
     {
       "id": "com.meterbit.build-status",
@@ -321,6 +353,22 @@
       "package": "packages/com.meterbit.chess/1.0.0.pxa",
       "icon": "icons/com.meterbit.chess.png",
       "source": "apps/com.meterbit.chess"
+    },
+    {
+      "id": "com.meterbit.chore-stars",
+      "name": "Chore Stars",
+      "version": "1.0.0",
+      "author": "Meterbit Cyb",
+      "about": "A chore chart for children of 3 to 12. Set up to eight chores from your phone, each with a picture, its stars, who it's for and which days. Your child turns the knob to a chore and ticks it off for cheers and stars, and sees their week. Builds helpfulness, routine and independence.",
+      "category": "kids",
+      "appID": "19/14",
+      "api": "0.6",
+      "net": [],
+      "size": 120012,
+      "sha256": "665742ce9ad56e87bda134023274a774493e8b5fd7e0c308e3ff56707703749c",
+      "package": "packages/com.meterbit.chore-stars/1.0.0.pxa",
+      "icon": "icons/com.meterbit.chore-stars.png",
+      "source": "apps/com.meterbit.chore-stars"
     },
     {
       "id": "com.meterbit.cloud-cost",
@@ -543,6 +591,24 @@
       "package": "packages/com.meterbit.finnhub/1.1.2.pxa",
       "icon": "icons/com.meterbit.finnhub.png",
       "source": "apps/com.meterbit.finnhub"
+    },
+    {
+      "id": "com.meterbit.flag-explorer",
+      "name": "Flag Explorer",
+      "version": "1.0.0",
+      "author": "Meterbit Cyb",
+      "about": "For children of 5 to 12: the flags of 87 countries, continent by continent, with each capital and a fun fact read aloud. A flag quiz at three levels, and a passport stamp for every country they know. Teaches flags, countries, capitals and continents. Needs Pixlpal online: flags download as needed.",
+      "category": "kids",
+      "appID": "19/19",
+      "api": "0.6",
+      "net": [
+        "raw.githubusercontent.com"
+      ],
+      "size": 132492,
+      "sha256": "e593105a6c4acf914a63e3bddc0609d42add79bbce28caaf7bb928eea526f527",
+      "package": "packages/com.meterbit.flag-explorer/1.0.0.pxa",
+      "icon": "icons/com.meterbit.flag-explorer.png",
+      "source": "apps/com.meterbit.flag-explorer"
     },
     {
       "id": "com.meterbit.flight-board",
@@ -891,6 +957,22 @@
       "source": "apps/com.meterbit.loan-calculator"
     },
     {
+      "id": "com.meterbit.memory-match",
+      "name": "Memory Match",
+      "version": "1.0.0",
+      "author": "Meterbit Cyb",
+      "about": "For children of 3 to 10: the classic pairs game. Turn two cards at a time with the knob and keep the pairs that match, in as few tries as you can. The grid grows from 3 to 12 pairs as your child gets better; animals, fruit, vehicles or shapes, and two children can play together. Trains memory.",
+      "category": "kids",
+      "appID": "19/16",
+      "api": "0.6",
+      "net": [],
+      "size": 134550,
+      "sha256": "529ef58cb835b82f5c1e37c2d72b4cd2d383af6fe8e1edf9842248608fcabdab",
+      "package": "packages/com.meterbit.memory-match/1.0.0.pxa",
+      "icon": "icons/com.meterbit.memory-match.png",
+      "source": "apps/com.meterbit.memory-match"
+    },
+    {
       "id": "com.meterbit.message-board",
       "name": "Message Board",
       "version": "1.1.0",
@@ -1053,6 +1135,22 @@
       "source": "apps/com.meterbit.now-next"
     },
     {
+      "id": "com.meterbit.number-garden",
+      "name": "Number Garden",
+      "version": "1.0.0",
+      "author": "Meterbit Cyb",
+      "about": "For children of 3 to 8: counting and first sums, where every right answer grows your child's own garden, a little more each day. Count to 10, most and fewest, adding and taking away within 10, and adding to 20, asked out loud with three answers to choose from. The level follows how your child does.",
+      "category": "kids",
+      "appID": "19/17",
+      "api": "0.6",
+      "net": [],
+      "size": 121552,
+      "sha256": "ee46ec6bfbe9adcb30c18040d534190cfd4ddc948fb66e81e861861f12302d69",
+      "package": "packages/com.meterbit.number-garden/1.0.0.pxa",
+      "icon": "icons/com.meterbit.number-garden.png",
+      "source": "apps/com.meterbit.number-garden"
+    },
+    {
       "id": "com.meterbit.oil-price",
       "name": "Oil Price",
       "version": "1.1.2",
@@ -1180,6 +1278,22 @@
       "package": "packages/com.meterbit.phonics-pals/1.0.0.pxa",
       "icon": "icons/com.meterbit.phonics-pals.png",
       "source": "apps/com.meterbit.phonics-pals"
+    },
+    {
+      "id": "com.meterbit.piano-lights",
+      "name": "Piano Lights",
+      "version": "1.0.0",
+      "author": "Meterbit Cyb",
+      "about": "For children of 4 to 12: a light-up piano of two octaves, each key glowing in its own colour. Free Play with four sounds, Learn a Song (the next note falls onto its key and waits) with six traditional tunes, and Echo to copy short tunes. Plays from the knob or a USB computer keyboard.",
+      "category": "kids",
+      "appID": "19/21",
+      "api": "0.6",
+      "net": [],
+      "size": 118493,
+      "sha256": "78be411dcf96d608010703ecf47dcd3bf9a16b6dec1ff8e24b71a7a9618efa05",
+      "package": "packages/com.meterbit.piano-lights/1.0.0.pxa",
+      "icon": "icons/com.meterbit.piano-lights.png",
+      "source": "apps/com.meterbit.piano-lights"
     },
     {
       "id": "com.meterbit.pixel-arcade",
@@ -1504,6 +1618,22 @@
       "ownerNet": true
     },
     {
+      "id": "com.meterbit.space-explorer",
+      "name": "Space Explorer",
+      "version": "1.0.0",
+      "author": "Meterbit Cyb",
+      "about": "For children of 5 to 12: fly with the knob from the Sun past the eight planets and the Moon to Halley's Comet, each drawn in colour with simple, true facts read aloud. Then a space quiz at three levels, and rocket trips that tell how long real spacecraft took to get there. Teaches the solar system.",
+      "category": "kids",
+      "appID": "19/20",
+      "api": "0.6",
+      "net": [],
+      "size": 140134,
+      "sha256": "f767bc933380eaba60ef45fc143dc4d0c4c11795fccdf50ddc14e66b2a17a32c",
+      "package": "packages/com.meterbit.space-explorer/1.0.0.pxa",
+      "icon": "icons/com.meterbit.space-explorer.png",
+      "source": "apps/com.meterbit.space-explorer"
+    },
+    {
       "id": "com.meterbit.space-launches",
       "name": "Space Launches",
       "version": "1.0.0",
@@ -1536,6 +1666,22 @@
       "package": "packages/com.meterbit.standup-host/1.0.0.pxa",
       "icon": "icons/com.meterbit.standup-host.png",
       "source": "apps/com.meterbit.standup-host"
+    },
+    {
+      "id": "com.meterbit.story-spinner",
+      "name": "Story Spinner",
+      "version": "1.0.0",
+      "author": "Meterbit Cyb",
+      "about": "For children of 3 to 10: spin three reels, who, where and what, and Pixlpal makes the start of a story, like \"a sleepy dragon under the sea found a golden key\", and reads it aloud. Then your child has a minute or more to tell the rest, for a star. Builds imagination, speaking and storytelling.",
+      "category": "kids",
+      "appID": "19/15",
+      "api": "0.6",
+      "net": [],
+      "size": 112156,
+      "sha256": "4d1d46e9d30945a6c929160ee766fde1559d681e49ff9adf231b0d7389acb4b0",
+      "package": "packages/com.meterbit.story-spinner/1.0.0.pxa",
+      "icon": "icons/com.meterbit.story-spinner.png",
+      "source": "apps/com.meterbit.story-spinner"
     },
     {
       "id": "com.meterbit.studio-light",
@@ -1720,6 +1866,25 @@
       "ownerNet": true
     },
     {
+      "id": "com.meterbit.voice-rocket",
+      "name": "Voice Rocket",
+      "version": "1.0.0",
+      "author": "Meterbit Cyb",
+      "about": "For children of 4 to 12: the louder your child sings, hums or shouts, the higher a pixel rocket flies. Launch it to space, steer it between clouds catching stars, or keep it landed in the calming Quiet Challenge. It only measures how loud the room is: nothing is recorded or sent.",
+      "category": "kids",
+      "appID": "19/22",
+      "api": "0.12",
+      "net": [],
+      "size": 112909,
+      "sha256": "0bf251c8bd16e3cb61097f4c9d787b0ae85b8c596f6c9d7fbe979bbf17470768",
+      "package": "packages/com.meterbit.voice-rocket/1.0.0.pxa",
+      "icon": "icons/com.meterbit.voice-rocket.png",
+      "source": "apps/com.meterbit.voice-rocket",
+      "permissions": [
+        "micLevel"
+      ]
+    },
+    {
       "id": "com.meterbit.water-breaks",
       "name": "Water & Breaks",
       "version": "1.0.1",
@@ -1772,7 +1937,7 @@
     {
       "id": "com.meterbit.world-flags",
       "name": "World Flags",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "Meterbit Cyb",
       "about": "The flags of 270 countries and territories with their capitals and continents: one flag, a slideshow (the world, a continent or your favourites), or a flag quiz.",
       "category": "art",
@@ -1781,9 +1946,9 @@
       "net": [
         "raw.githubusercontent.com"
       ],
-      "size": 104082,
-      "sha256": "85f8ad59e15a592e6a79add89c8f0edfc26ceb39fe80bf42d43adcc1c0dd0a2d",
-      "package": "packages/com.meterbit.world-flags/1.1.0.pxa",
+      "size": 104488,
+      "sha256": "5d991c287c553c2e2177a44c76c089841ba253090ec9771a6ce24dd5706e18f5",
+      "package": "packages/com.meterbit.world-flags/1.1.1.pxa",
       "icon": "icons/com.meterbit.world-flags.png",
       "source": "apps/com.meterbit.world-flags"
     }
