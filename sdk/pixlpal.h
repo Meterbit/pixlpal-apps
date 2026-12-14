@@ -199,13 +199,13 @@ PXL_IMPORT("phone_send")  void pxl_phone_send(const char* json);
 PXL_IMPORT("phone_search") void pxl_phone_search(const char* searchId, const char* query, const char* resultsJson, const char* error);
 
 /* The internet (0.3). An app reaches only the hosts its app.json lists in "net" (["api.example.com",
- * "*.example.org"]), over https. Owners see that list in the App Store, and Meterbit reviews it.
+ * "*.example.org"]), over https. Owners see that list in the Pixlpal Store, and Meterbit reviews it.
  *
- * (0.5) "http://host" in "net": that host over plain http too, for a service that has no https (the App Store tells
+ * (0.5) "http://host" in "net": that host over plain http too, for a service that has no https (the Pixlpal Store tells
  * owners it isn't encrypted). POST is https only. "ownerNet": true: the app may also reach sites its owner chooses,
  * such as an RSS feed or a site to watch. When a phone command of the app's carries an address the app may not reach
  * yet, the phone app asks the owner, and Pixlpal keeps the sites they allow (up to 16) where the app can't change
- * them; the owner sees and removes them on the app's page in the App Store. A request to a site not allowed (yet)
+ * them; the owner sees and removes them on the app's page in the Pixlpal Store. A request to a site not allowed (yet)
  * returns PXL_HTTP_NOT_ALLOWED.
  *
  * pxl_http_get starts a request and returns at once: its number (1 and up), or a reason it didn't start (PXL_HTTP_...).

@@ -33,13 +33,13 @@ There are two kinds of installed app:
 - **Personal apps** are what you build. They aren't signed, so Pixlpal runs them only with **Developer Mode** on. You
   turn that on at the Pixlpal itself, by holding its knob.
 - **Catalogue apps** were reviewed and signed by Meterbit ([CONTRIBUTING.md](../CONTRIBUTING.md)). Every Pixlpal
-  installs them, from the phone app's App Store.
+  installs them, from the phone app's Pixlpal Store.
 
 ## Setting up, once
 
 You need:
 
-- **A Pixlpal** whose firmware has **App Manager**: it's in the phone app's **App Store** tab, under **Maker & Developer**.
+- **A Pixlpal** whose firmware has **App Manager**: it's in the Pixlpal Store (the phone app's **Store** tab), under **Maker & Developer**.
 - **The Pixlpal phone app**, connected to your Pixlpal.
 - **Python 3.** macOS and Linux have it. On Windows, install it from python.org.
 - **The WASI SDK, version 34.** Download it from
@@ -121,7 +121,7 @@ This writes `my-apps/clock/clock.pxa`. If something is wrong, it says what: a co
 
 ## Running it on your Pixlpal
 
-1. **Turn on Developer Mode, once.** In the phone app, open the **App Store** tab, then **Maker & Developer** → **App Manager**. Open its
+1. **Turn on Developer Mode, once.** In the phone app, open the **Store** tab, then **Maker & Developer** → **App Manager**. Open its
    **Developer** section and switch on **Developer Mode**. Pixlpal asks you to hold its knob; hold it within 20
    seconds. It stays on until you switch it off.
 2. **Serve the app from your computer.** In the app's folder, run:
@@ -398,16 +398,16 @@ An app can fetch data from the internet (0.3): weather, prices, scores, news. It
 ```
 
 `"*.example.org"` allows any subdomain of `example.org`, but not `example.org` itself; list that separately if you
-need it. Owners see the list on the app's page in the App Store, and the review checks it. A redirect to a host
+need it. Owners see the list on the app's page in the Pixlpal Store, and the review checks it. A redirect to a host
 that isn't listed is not followed.
 
 - **A service with no https** (0.5): list it as `"http://calendar.example.cz"`. The app may then reach that host over
-  plain http too. The App Store tells owners it isn't encrypted, and the review asks why the service needs it. POST
+  plain http too. The Pixlpal Store tells owners it isn't encrypted, and the review asks why the service needs it. POST
   is https only.
 - **Sites the owner chooses** (0.5): with `"ownerNet": true`, the app may also reach the sites its owner allows, such
   as an RSS feed or a website to watch. When a command from your phone page carries an address your app can't reach
   yet (a `textField` value, a picked search result), the phone app asks the owner first, and Pixlpal keeps the sites
-  they allow (up to 16) where your app can't change them. Owners see and take them back on the app's page in the App
+  they allow (up to 16) where your app can't change them. Owners see and take them back on the app's page in the Pixlpal
   Store. Until a site is allowed, a request to it returns `PXL_HTTP_NOT_ALLOWED`: tell the owner, rather than
   reporting the site down. Keep the hosts your app always uses (its ready-made feeds) in `net`.
 
