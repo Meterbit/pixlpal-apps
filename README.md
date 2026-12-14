@@ -9,7 +9,7 @@ Pixlpal phone app. It can't reach anything else on the device, such as its Wi-Fi
 
 ## For Pixlpal owners
 
-Open the Pixlpal phone app and go to the **App Store** tab. Pick an app and tap **Install**.
+In the Pixlpal phone app, open the Pixlpal Store (the **Store** tab). Pick an app and tap **Install**.
 Pixlpal downloads it over its own Wi-Fi and checks it. It then appears in the **Installed** tab.
 
 Every app here was reviewed and signed by Meterbit. Pixlpal installs only signed apps, and checks the signature
