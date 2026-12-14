@@ -1,0 +1,16 @@
+{
+  "id": "com.meterbit.space-explorer",
+  "name": "Space Explorer",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.6",
+  "appID": "19/20",
+  "category": "kids",
+  "screen": "statusbar",
+  "kit": "compat",
+  "about": "For children of 5 to 12: fly with the knob from the Sun past the eight planets and the Moon to Halley's Comet, each drawn in colour with simple, true facts read aloud. Then a space quiz at three levels, and rocket trips that tell how long real spacecraft took to get there. Teaches the solar system.",
+  "dataGroup": "com.meterbit.kids",
+  "sharedNvs": [
+    "kidSettings"
+  ]
+}

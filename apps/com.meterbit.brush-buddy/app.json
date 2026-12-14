@@ -1,0 +1,16 @@
+{
+  "id": "com.meterbit.brush-buddy",
+  "name": "Brush Buddy",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.6",
+  "appID": "19/13",
+  "category": "kids",
+  "screen": "statusbar",
+  "kit": "compat",
+  "about": "For children of 3 to 10: a two-minute tooth-brushing timer. Buddy shows which part of the mouth to brush, with a chime and a spoken cue at each of the four changes, a happy tune meanwhile, and a star at the end. A week chart of mornings and evenings brushed builds a good habit.",
+  "dataGroup": "com.meterbit.kids",
+  "sharedNvs": [
+    "kidSettings"
+  ]
+}

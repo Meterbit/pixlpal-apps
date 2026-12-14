@@ -1,0 +1,16 @@
+{
+  "id": "com.meterbit.piano-lights",
+  "name": "Piano Lights",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.6",
+  "appID": "19/21",
+  "category": "kids",
+  "screen": "statusbar",
+  "kit": "compat",
+  "about": "For children of 4 to 12: a light-up piano of two octaves, each key glowing in its own colour. Free Play with four sounds, Learn a Song (the next note falls onto its key and waits) with six traditional tunes, and Echo to copy short tunes. Plays from the knob or a USB computer keyboard.",
+  "dataGroup": "com.meterbit.kids",
+  "sharedNvs": [
+    "kidSettings"
+  ]
+}

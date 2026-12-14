@@ -1,0 +1,16 @@
+{
+  "id": "com.meterbit.memory-match",
+  "name": "Memory Match",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.6",
+  "appID": "19/16",
+  "category": "kids",
+  "screen": "statusbar",
+  "kit": "compat",
+  "about": "For children of 3 to 10: the classic pairs game. Turn two cards at a time with the knob and keep the pairs that match, in as few tries as you can. The grid grows from 3 to 12 pairs as your child gets better; animals, fruit, vehicles or shapes, and two children can play together. Trains memory.",
+  "dataGroup": "com.meterbit.kids",
+  "sharedNvs": [
+    "kidSettings"
+  ]
+}

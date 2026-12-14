@@ -1,0 +1,16 @@
+{
+  "id": "com.meterbit.number-garden",
+  "name": "Number Garden",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.6",
+  "appID": "19/17",
+  "category": "kids",
+  "screen": "statusbar",
+  "kit": "compat",
+  "about": "For children of 3 to 8: counting and first sums, where every right answer grows your child's own garden, a little more each day. Count to 10, most and fewest, adding and taking away within 10, and adding to 20, asked out loud with three answers to choose from. The level follows how your child does.",
+  "dataGroup": "com.meterbit.kids",
+  "sharedNvs": [
+    "kidSettings"
+  ]
+}
