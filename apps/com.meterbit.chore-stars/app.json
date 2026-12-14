@@ -1,0 +1,16 @@
+{
+  "id": "com.meterbit.chore-stars",
+  "name": "Chore Stars",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.6",
+  "appID": "19/14",
+  "category": "kids",
+  "screen": "statusbar",
+  "kit": "compat",
+  "about": "A chore chart for children of 3 to 12. Set up to eight chores from your phone, each with a picture, its stars, who it's for and which days. Your child turns the knob to a chore and ticks it off for cheers and stars, and sees their week. Builds helpfulness, routine and independence.",
+  "dataGroup": "com.meterbit.kids",
+  "sharedNvs": [
+    "kidSettings"
+  ]
+}

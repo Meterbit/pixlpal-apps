@@ -1,0 +1,16 @@
+{
+  "id": "com.meterbit.animal-quiz",
+  "name": "Animal Quiz",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.6",
+  "appID": "19/18",
+  "category": "kids",
+  "screen": "statusbar",
+  "kit": "compat",
+  "about": "For children of 3 to 8: 22 animals in bright pixel art. Find the animal Pixlpal names, guess who says Moo, read its name and match it to where it lives, choosing from three with the knob. Rounds of 8 earn stars, and the level follows your child. Teaches animal names, noises, homes and early reading.",
+  "dataGroup": "com.meterbit.kids",
+  "sharedNvs": [
+    "kidSettings"
+  ]
+}

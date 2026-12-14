@@ -1,0 +1,19 @@
+{
+  "id": "com.meterbit.flag-explorer",
+  "name": "Flag Explorer",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.6",
+  "appID": "19/19",
+  "category": "kids",
+  "screen": "statusbar",
+  "kit": "compat",
+  "about": "For children of 5 to 12: the flags of 87 countries, continent by continent, with each capital and a fun fact read aloud. A flag quiz at three levels, and a passport stamp for every country they know. Teaches flags, countries, capitals and continents. Needs Pixlpal online: flags download as needed.",
+  "net": [
+    "raw.githubusercontent.com"
+  ],
+  "dataGroup": "com.meterbit.kids",
+  "sharedNvs": [
+    "kidSettings"
+  ]
+}

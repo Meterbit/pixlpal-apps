@@ -1,0 +1,16 @@
+{
+  "id": "com.meterbit.story-spinner",
+  "name": "Story Spinner",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.6",
+  "appID": "19/15",
+  "category": "kids",
+  "screen": "statusbar",
+  "kit": "compat",
+  "about": "For children of 3 to 10: spin three reels, who, where and what, and Pixlpal makes the start of a story, like \"a sleepy dragon under the sea found a golden key\", and reads it aloud. Then your child has a minute or more to tell the rest, for a star. Builds imagination, speaking and storytelling.",
+  "dataGroup": "com.meterbit.kids",
+  "sharedNvs": [
+    "kidSettings"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "com.meterbit.voice-rocket",
+  "name": "Voice Rocket",
+  "version": "1.0.0",
+  "author": "Meterbit Cyb",
+  "api": "0.12",
+  "appID": "19/22",
+  "category": "kids",
+  "screen": "statusbar",
+  "kit": "compat",
+  "about": "For children of 4 to 12: the louder your child sings, hums or shouts, the higher a pixel rocket flies. Launch it to space, steer it between clouds catching stars, or keep it landed in the calming Quiet Challenge. It only measures how loud the room is: nothing is recorded or sent.",
+  "permissions": [
+    "micLevel"
+  ],
+  "dataGroup": "com.meterbit.kids",
+  "sharedNvs": [
+    "kidSettings"
+  ]
+}
