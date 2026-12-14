@@ -115,9 +115,39 @@ static void wfl_Install_Flag(void){
     flagBusy = false;
 }
 
+// Flags drawn from here rather than fetched: the set's Ireland has its colours the wrong way round (orange at the
+// pole), which makes it Cote d'Ivoire's. Ireland's is green, white and orange from the pole.
+struct Wfl_Local_Flag_t { char code[3]; const char* svg; };
+static const Wfl_Local_Flag_t WFL_LOCAL_FLAGS[] = {
+    {"ie", "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"160\" viewBox=\"0 0 60 40\">"
+           "<path fill=\"#169B62\" d=\"M0 0h20v40H0z\"/><path fill=\"#FFF\" d=\"M20 0h20v40H20z\"/>"
+           "<path fill=\"#FF883E\" d=\"M40 0h20v40H40z\"/></svg>"},
+};
+
+// A built-in flag straight into the cache, without the internet. False if it isn't one, or the cache is busy.
+static bool wfl_Install_Local_Flag(const char* code){
+    for (const auto& local : WFL_LOCAL_FLAGS){
+        if (strncmp(local.code, code, 2) != 0) continue;
+        if (flagBusy) return false;
+        const size_t length = strlen(local.svg);
+        char* svg = (char*)heap_caps_malloc(length + 1, MALLOC_CAP_SPIRAM);
+        if (svg == nullptr) return false;
+        memcpy(svg, local.svg, length + 1);
+        memset(&flagArrival, 0, sizeof(flagArrival));
+        memcpy(flagArrival.code, local.code, sizeof(flagArrival.code));
+        flagArrival.svg = svg;
+        flagArrival.length = length;
+        flagBusy = true;
+        wfl_Install_Flag();
+        return true;
+    }
+    return false;
+}
+
 static bool wfl_Request_Flag(const char* code){
     const Wfl_Flag_t* f = wfl_Cached(code);
     if (f) return true;
+    if (wfl_Install_Local_Flag(code)) return true;
     if (flagBusy || Mtb_Applications::internetConnectStatus != true) return false;
     char* parameter = (char*)heap_caps_malloc(3, MALLOC_CAP_SPIRAM);
     if (parameter == nullptr) return false;
