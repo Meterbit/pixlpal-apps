@@ -25,6 +25,8 @@ To report an app that misbehaves, [open an issue](../../issues/new?template=repo
 - **[Contributing](CONTRIBUTING.md):** sharing your app with every Pixlpal owner through this catalogue.
 - **[examples/hello](examples/hello):** the smallest app, about 50 lines.
 - **[apps/](apps):** the catalogue's apps, all with their source code.
+- **[led-matrix/](led-matrix):** no app needed: Python scripts, such as PC Monitor, that use the whole screen from
+  your computer through the built-in LED Matrix app.
 
 You can make apps for your own Pixlpal without ever submitting them: Developer Mode lets your Pixlpal run them.
 
@@ -35,6 +37,7 @@ You can make apps for your own Pixlpal without ever submitting them: Developer M
 | `sdk/pixlpal.h` | The Pixlpal App API: the only header an app includes |
 | `tools/` | `build.py` (build and pack an app), `pxa.py` (packages), `wasm_info.py` (inspect a module), `publish.py` (the catalogue) |
 | `examples/` | Example apps, not in the catalogue |
+| `led-matrix/` | Python scripts that drive the whole screen from your computer through the built-in LED Matrix app, such as PC Monitor |
 | `apps/<id>/` | Each catalogue app: `app.json`, its `.c` files, `icon.png` |
 | `catalogue/` | What Pixlpal and the phone app read, made by `tools/publish.py`: the signed index, the packages, icons, the withdrawn list, and Meterbit's public key |
 
@@ -42,7 +45,7 @@ You can make apps for your own Pixlpal without ever submitting them: Developer M
 
 Two licences, set out in [LICENSING.md](LICENSING.md):
 
-- **The developer kit** (`sdk/`, `tools/`, `examples/`, `docs/`) is under the [MIT licence](LICENSE): use it for
+- **The developer kit** (`sdk/`, `tools/`, `examples/`, `led-matrix/`, `docs/`) is under the [MIT licence](LICENSE): use it for
   anything, including your own apps.
 - **Meterbit's apps** (`apps/`) are under the [GNU LGPL version 3](apps/LICENSE.md): free software to read, build,
   change and share, with changes shared under the same licence.
