@@ -5,7 +5,7 @@ keep their own open-source licences.)
 
 | What | Where | Licence |
 |---|---|---|
-| The developer kit: the App API header, the compat kit, the build and packaging tools, the examples, the guide | `sdk/`, `tools/`, `examples/`, `docs/` | [MIT](LICENSE) |
+| The developer kit: the App API header, the compat kit, the build and packaging tools, the examples, the LED Matrix scripts, the guide | `sdk/`, `tools/`, `examples/`, `led-matrix/`, `docs/` | [MIT](LICENSE) |
 | Meterbit's apps and the packages built from them | `apps/` (apps by `"Meterbit Cyb"`), `catalogue/packages/` | [GNU LGPL version 3](apps/LICENSE.md) |
 | Apps by other developers | `apps/<id>/` with its own `LICENSE` | The licence in that folder |
 | Third-party code inside apps | listed in [apps/THIRD_PARTY.md](apps/THIRD_PARTY.md) | Its own |
