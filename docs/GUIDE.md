@@ -365,7 +365,7 @@ whenever something changes. Two kinds of field:
 | `borderButton` | `label`, `command`, `confirm` (asks first: `true` or a text) | `{app_command}` |
 | `switch` | `title`, `default` | `{arg: 1\|0}` |
 | `slider` | `title`, `min`, `max`, `default`, `step`, `suffix`, `decimals` | `{arg: number}` |
-| `radioGroup` | `title`, `default`, `options`: `[{label, value}]` | `{arg: value}` |
+| `radioGroup` | `title`, `default`, `options`: `[{label, value}]` (each value a whole number or text) | `{arg: value}` |
 | `textField` | `title`, `emptyHint`, `filledHint`, `secret` (hides what is typed, for keys and passwords) | `{arg: text}` when sent |
 | `textColorField` | `title`, `defaultText`, `defaultColor`; args `[text, color]` | `{text, color: "0xAARRGGBB"}` |
 | `timeRange` | `title`, `mode` (`range` or `single`), `defaultFrom`, `defaultTo`; args `[from, to]` | `{from: "22:00", to: "07:00"}` |
